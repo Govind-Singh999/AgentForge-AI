@@ -102,3 +102,7 @@ The original in-memory runner and tests are unchanged. The durable API is opt-in
 The original AI-assisted portfolio implementation maintained by GOVIND AI LABS (Govind Singh Kushwah) is distributed under the [MIT License](LICENSE). Copyright (c) 2026 Govind Singh Kushwah, to the extent copyright is held in the original material. This license does not relicense third-party components, model weights, external services, or separately licensed materials. Each nested project retains its own LICENSE and attribution notices. The root license covers the original root workflow implementation, tests, and authored documentation and examples; no proprietary OMEGA material is included.
 
 License added 2026-12-09 following the repository owner's request, review of available ownership metadata and commit history, and inspection of original source imports and notices. This provenance review is not an independent legal copyright determination. Preserve all applicable third-party notices.
+
+## Contribute
+
+[Contribution guide](CONTRIBUTING.md) — reproducible bugs, focused improvements and synthetic regression tests are welcome. See the issue and pull request templates for submission requirements.
