@@ -1,0 +1,13 @@
+test_keyboard_skip (__main__.WebsiteTests.test_keyboard_skip) ... ok
+test_metadata (__main__.WebsiteTests.test_metadata) ... ok
+test_navigation_targets (__main__.WebsiteTests.test_navigation_targets) ... ok
+test_no_external_assets (__main__.WebsiteTests.test_no_external_assets) ... ok
+test_responsive (__main__.WebsiteTests.test_responsive) ... ok
+test_sitemap (__main__.WebsiteTests.test_sitemap) ... ok
+test_structured_data (__main__.WebsiteTests.test_structured_data) ... ok
+test_tracks (__main__.WebsiteTests.test_tracks) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.017s
+
+OK
