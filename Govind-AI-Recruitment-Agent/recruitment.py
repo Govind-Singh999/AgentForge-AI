@@ -15,6 +15,9 @@ ALIASES = {
 }
 
 
+CLAUSE = re.compile(r'[;!?\n]|(?<=\.)\s+|\b(?:but|however|yet|whereas)\b', re.I)
+NEGATION = re.compile(r'\b(?:no|without|lack(?:s|ing)?|never used|not familiar with)\b', re.I)
+
 def normalize(text):
     if not isinstance(text, str):
         raise ValueError('Expected text')
@@ -23,7 +26,8 @@ def normalize(text):
 
 def evidence(text, skill):
     text = normalize(text)
-    return any(re.search(r'(?<![\w+#])'+re.escape(a)+r'(?![\w+#])', text)
+    return any(re.search(r'(?<![\w+#])'+re.escape(a)+r'(?![\w+#])', clause)
+               for clause in CLAUSE.split(text) if not NEGATION.search(clause)
                for a in ALIASES[skill])
 
 

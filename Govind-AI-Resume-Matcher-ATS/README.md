@@ -34,11 +34,11 @@ Each required or preferred skill receives one of four evidence states: mention, 
 
 ## Reproducible validation — 2026-12-09
 
-Linux, Python 3.13.5: 16 unit tests passed, zero failures. The CLI inspect, add and review commands were executed using a temporary SQLite database. Six synthetic benchmark cases, 11 skill-state labels, 10 correct (90.9% agreement). See TEST_REPORT.txt and examples/benchmark-results.json. The known error occurs in 'Java experience but no AWS experience': the whole line is flagged for negation, including Java. The small authored dataset is not a held-out benchmark, hiring accuracy measure or fairness certification.
+Linux, Python 3.13.5: 18 unit tests passed in a fresh portfolio regression, zero failures. The CLI inspect, add and review commands were executed using a temporary SQLite database. Six synthetic benchmark cases, 11 skill-state labels, 11 correct (100% agreement on this tiny fixture). See TEST_REPORT.txt and examples/benchmark-results.json. The previously documented contrasting-clause negation error was fixed; clause-level heuristics still cannot resolve full linguistic context. The small authored dataset is not a held-out benchmark, hiring accuracy measure or fairness certification.
 
 ## Limitations and responsible use
 
-Synthetic data only. The ID check is not a privacy scanner. The heuristic uses a small fixed skill vocabulary and line-level negation indicators; it cannot resolve full linguistic context, verify experience or infer suitability. SQLite stores plaintext excerpts. Keep local databases out of version control. No PDF/DOCX extraction, LLM embeddings, production ATS integration, authentication or fairness validation is provided. Do not use this prototype to make employment decisions. Future work: clause-aware evidence, broader evaluation, document ingestion and independently reviewed privacy controls.
+Synthetic data only. The ID check is not a privacy scanner. The heuristic uses a small fixed skill vocabulary and clause-level negation indicators; it cannot resolve full linguistic context, verify experience or infer suitability. SQLite stores plaintext excerpts. Keep local databases out of version control. No PDF/DOCX extraction, LLM embeddings, production ATS integration, authentication or fairness validation is provided. Do not use this prototype to make employment decisions. Future work: clause-aware evidence, broader evaluation, document ingestion and independently reviewed privacy controls.
 
 ## License and attribution
 

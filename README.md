@@ -87,3 +87,7 @@ Executed locally in Linux, Python 3.13.5: `python -m unittest discover -s tests 
 Use one trusted coordinator per database; no multi-process lease enforcement, tool sandbox, identity authentication, tamper-proof logging, hard timeout or exactly-once external effects. The caller must supply trusted thread-safe tools and honest replay-safe declarations; tool implementation versions are not bound to the stored plan. Actor labels are not authenticated. Approval applies to the stored task in this local prototype. Do not use this to authorize real external actions without independent policy enforcement. The database contains plaintext results; keep it outside public repositories, restrict filesystem access and use synthetic data. No proprietary OMEGA code is part of this upgrade.
 
 The original in-memory runner and tests are unchanged. The durable API is opt-in.
+
+### Portfolio regression security fix — 2026-12-09
+
+17 root workflow tests passed in a fresh Linux / Python 3.13.5 run. Optional model drafting refuses redirects and disables environment proxies; stricter URL checks reject embedded credentials. A synthetic two-origin loopback regression verifies that the redirected server receives no request. The direct model HTTP contract was tested with a synthetic server, not a live LLM. A trusted endpoint and external network restrictions remain necessary.

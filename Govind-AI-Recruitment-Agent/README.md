@@ -29,11 +29,11 @@ The input requires explicit mandatory and preferred skills from a small supporte
 
 ## Reproducible evidence — 2026-12-09
 
-Local Linux / Python 3.13.5: 15 unit tests passed. Six synthetic benchmark cases, 11 expected skill labels, 10 correct (90.9%). The known miss is negation: 'No AWS experience' still matches the AWS keyword. This benchmark measures agreement with manually authored labels on a tiny development fixture, not actual candidate suitability, hiring accuracy or fairness. No live model, ATS, resume-file parser or autonomous agents are implemented. Workflow stages are deterministic, not independent LLM agents. Do not use as a hiring decision system.
+Local Linux / Python 3.13.5: 17 unit tests passed in the portfolio regression. Six synthetic benchmark cases, 11 expected skill labels, 11 correct (100% on this tiny fixture). Clause-level negation filtering corrects the previously documented 'No AWS experience' example. It can still miss complex negation or suppress valid mentions in the same clause. This benchmark measures agreement with manually authored labels on a tiny development fixture, not actual candidate suitability, hiring accuracy or fairness. No live model, ATS, resume-file parser or autonomous agents are implemented. Workflow stages are deterministic, not independent LLM agents. Do not use as a hiring decision system.
 
 ## Roadmap
 
-Negation and context recognition; broader held-out synthetic tests; evidence provenance; privacy and fairness evaluation; optional local LLM integration; human-approved ATS connector. These are future features, not existing functionality.
+More robust negation and context recognition; broader held-out synthetic tests; evidence provenance; privacy and fairness evaluation; optional local LLM integration; human-approved ATS connector. These are future features, not existing functionality.
 
 ## Related open-source ecosystems and attribution
 

@@ -1,4 +1,5 @@
 import argparse, json, os, urllib.request
+from urllib.parse import urlsplit
 from dataclasses import dataclass
 from typing import Callable
 
@@ -47,16 +48,25 @@ def run(tasks: list[Task], tools: dict[str, Callable], approved=()):
     return {'results': results, 'audit': audit}
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError('Model endpoint redirect refused')
+
+
 def chat_draft(context):
     url, model = os.environ['AI_CHAT_URL'], os.environ['AI_MODEL']
-    if not url.startswith(('https://', 'http://localhost:', 'http://127.0.0.1:')):
-        raise ValueError('Use HTTPS or a local HTTP endpoint')
+    parsed = urlsplit(url)
+    if (not parsed.hostname or parsed.username is not None or parsed.password is not None
+            or parsed.fragment or any(c.isspace() or ord(c) < 32 for c in url) or chr(92) in url
+            or not (parsed.scheme == 'https' or (parsed.scheme == 'http' and parsed.hostname in ('localhost', '127.0.0.1', '::1')))):
+        raise ValueError('Use a trusted HTTPS or loopback HTTP endpoint')
     headers = {'Content-Type': 'application/json'}
     if os.environ.get('AI_API_KEY'):
         headers['Authorization'] = 'Bearer ' + os.environ['AI_API_KEY']
     body = {'model': model, 'messages': [{'role': 'system', 'content': 'Draft a brief using only the supplied synthetic facts. Label unknowns.'}, {'role': 'user', 'content': json.dumps(context)}]}
     request = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method='POST')
-    with urllib.request.urlopen(request, timeout=30) as response:
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with opener.open(request, timeout=30) as response:
         result = json.loads(response.read(1000000))
     return result['choices'][0]['message']['content']
 

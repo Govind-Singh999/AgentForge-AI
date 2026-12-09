@@ -1,6 +1,6 @@
 {
   "cases": 6,
   "labels": 11,
-  "correct": 10,
-  "agreement": 0.9090909090909091
+  "correct": 11,
+  "agreement": 1.0
 }

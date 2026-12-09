@@ -37,6 +37,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(run({'required':['java','aws']},[])['search_query'],'("java") AND ("aws" OR "amazon web services")')
     def test_benchmark(self):
         r=benchmark(json.loads(Path('examples/benchmark.json').read_text()))
-        self.assertEqual((r['cases'],r['skill_labels'],r['matched_labels']),(6,11,10))
+        self.assertEqual((r['cases'],r['skill_labels'],r['matched_labels']),(6,11,11))
     def test_empty_benchmark(self):
         with self.assertRaises(ValueError): benchmark({'cases':[]})
+    def test_negated_skill(self):
+        self.assertFalse(evidence('No AWS experience','aws'))
+    def test_contrasting_clauses(self):
+        text = 'Java experience but no AWS experience.'
+        self.assertTrue(evidence(text,'java'))
+        self.assertFalse(evidence(text,'aws'))

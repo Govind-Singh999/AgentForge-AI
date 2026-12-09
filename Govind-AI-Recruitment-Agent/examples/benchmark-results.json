@@ -1,6 +1,6 @@
 {
   "cases": 6,
   "skill_labels": 11,
-  "matched_labels": 10,
-  "label_accuracy": 0.9090909090909091
+  "matched_labels": 11,
+  "label_accuracy": 1.0
 }

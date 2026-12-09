@@ -40,6 +40,13 @@ class Tests(unittest.TestCase):
             finally: s.close()
     def test_benchmark(self):
         r=benchmark(json.loads(Path('examples/benchmark.json').read_text()))
-        self.assertEqual((r['cases'],r['labels'],r['correct']),(6,11,10))
+        self.assertEqual((r['cases'],r['labels'],r['correct']),(6,11,11))
     def test_empty_benchmark(self):
         with self.assertRaises(ValueError): benchmark([])
+    def test_contrasting_clauses(self):
+        skills = report(['Java experience but no AWS experience.'], ('java','aws'))['skills']
+        self.assertEqual([s['state'] for s in skills], ['mention','negation_context'])
+    def test_same_line_mixed(self):
+        s = report(['AWS project; no AWS certification.'], ('aws',))['skills'][0]
+        self.assertEqual(s['state'], 'mixed_context')
+        self.assertEqual([e['line'] for e in s['evidence']], [1,1])

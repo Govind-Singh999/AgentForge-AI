@@ -12,6 +12,7 @@ SKILLS = {'java': ['java'], 'javascript': ['javascript', 'js'],
           'kubernetes': ['kubernetes', 'k8s']}
 NEGATION = re.compile(r'\b(?:no|without|lack(?:s|ing)?|never used|not familiar with)\b', re.I)
 
+CLAUSE = re.compile(r'[;!?\n]|(?<=\.)\s+|\b(?:but|however|yet|whereas)\b', re.I)
 
 def requirements(job):
     result = {}
@@ -40,8 +41,9 @@ def inspect(job, candidate):
         pattern = re.compile(r'(?<![\w+#])(?:'+'|'.join(re.escape(x) for x in sorted(SKILLS[skill], key=len, reverse=True))+r')(?![\w+#])', re.I)
         hits = []
         for number, line in enumerate(lines, 1):
-            if pattern.search(line):
-                hits.append({'line': number, 'excerpt': line, 'negation_indicator': bool(NEGATION.search(line))})
+            flags = {bool(NEGATION.search(clause)) for clause in CLAUSE.split(line) if pattern.search(clause)}
+            for flag in sorted(flags):
+                hits.append({'line': number, 'excerpt': line, 'negation_indicator': flag})
         positive = any(not h['negation_indicator'] for h in hits)
         negative = any(h['negation_indicator'] for h in hits)
         state = ('mixed_context' if positive and negative else 'negation_context' if negative else 'mention' if positive else 'not_found')
