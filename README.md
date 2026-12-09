@@ -91,3 +91,9 @@ The original in-memory runner and tests are unchanged. The durable API is opt-in
 ### Portfolio regression security fix — 2026-12-09
 
 17 root workflow tests passed in a fresh Linux / Python 3.13.5 run. Optional model drafting refuses redirects and disables environment proxies; stricter URL checks reject embedded credentials. A synthetic two-origin loopback regression verifies that the redirected server receives no request. The direct model HTTP contract was tested with a synthetic server, not a live LLM. A trusted endpoint and external network restrictions remain necessary.
+
+## License and attribution
+
+The original AI-assisted portfolio implementation maintained by GOVIND AI LABS (Govind Singh Kushwah) is distributed under the [MIT License](LICENSE). Copyright (c) 2026 Govind Singh Kushwah, to the extent copyright is held in the original material. This license does not relicense third-party components, model weights, external services, or separately licensed materials. Each nested project retains its own LICENSE and attribution notices. The root license covers the original root workflow implementation, tests, and authored documentation and examples; no proprietary OMEGA material is included.
+
+License added 2026-12-09 following the repository owner's request, review of available ownership metadata and commit history, and inspection of original source imports and notices. This provenance review is not an independent legal copyright determination. Preserve all applicable third-party notices.
