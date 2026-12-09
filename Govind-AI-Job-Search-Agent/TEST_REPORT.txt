@@ -1,0 +1,19 @@
+test_conflict (test_jobs.Tests.test_conflict) ... ok
+test_dedupe (test_jobs.Tests.test_dedupe) ... ok
+test_denied (test_jobs.Tests.test_denied) ... ok
+test_distinct_board (test_jobs.Tests.test_distinct_board) ... ok
+test_endpoint_contract (test_jobs.Tests.test_endpoint_contract) ... ok
+test_exact_location_and_skills (test_jobs.Tests.test_exact_location_and_skills) ... ok
+test_html (test_jobs.Tests.test_html) ... ok
+test_http (test_jobs.Tests.test_http) ... ok
+test_invalid_token (test_jobs.Tests.test_invalid_token) ... ok
+test_java_boundary (test_jobs.Tests.test_java_boundary) ... ok
+test_link (test_jobs.Tests.test_link) ... ok
+test_location_boundary (test_jobs.Tests.test_location_boundary) ... ok
+test_normalize (test_jobs.Tests.test_normalize) ... ok
+test_title (test_jobs.Tests.test_title) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.526s
+
+OK
