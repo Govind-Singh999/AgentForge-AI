@@ -1,0 +1,21 @@
+test_approve (test_crm.Tests.test_approve) ... ok
+test_cents (test_crm.Tests.test_cents) ... ok
+test_conflict (test_crm.Tests.test_conflict) ... ok
+test_deny (test_crm.Tests.test_deny) ... ok
+test_duplicate_pending (test_crm.Tests.test_duplicate_pending) ... ok
+test_followup (test_crm.Tests.test_followup) ... ok
+test_followup_dedup (test_crm.Tests.test_followup_dedup) ... ok
+test_foreign_key (test_crm.Tests.test_foreign_key) ... ok
+test_invalid_transition (test_crm.Tests.test_invalid_transition) ... ok
+test_lead_dedup (test_crm.Tests.test_lead_dedup) ... ok
+test_naive_date (test_crm.Tests.test_naive_date) ... ok
+test_opp_dedup (test_crm.Tests.test_opp_dedup) ... ok
+test_pending (test_crm.Tests.test_pending) ... ok
+test_pipeline (test_crm.Tests.test_pipeline) ... ok
+test_reopen (test_crm.Tests.test_reopen) ... ok
+test_repeat_decision (test_crm.Tests.test_repeat_decision) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.184s
+
+OK

@@ -1,0 +1,10 @@
+{
+  "result": [
+    {
+      "id": 1,
+      "opportunity": 1,
+      "due": "2027-01-05T15:00:00+00:00",
+      "task": "Review proposal"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "result": {
+    "new": {
+      "count": 0,
+      "usd_cents": 0
+    },
+    "qualified": {
+      "count": 1,
+      "usd_cents": 1250000
+    },
+    "proposal": {
+      "count": 0,
+      "usd_cents": 0
+    },
+    "negotiation": {
+      "count": 0,
+      "usd_cents": 0
+    },
+    "won": {
+      "count": 0,
+      "usd_cents": 0
+    },
+    "lost": {
+      "count": 0,
+      "usd_cents": 0
+    }
+  }
+}
