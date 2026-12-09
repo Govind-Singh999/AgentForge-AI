@@ -47,3 +47,7 @@ Use only boards you have permission to access and respect source terms and rate 
 Independent implementation with AI assistance, MIT. Uses Python standard library. [Greenhouse Job Board API documentation](https://docs.greenhouse.io/job-board) describes public GET access; no affiliation claimed. [JobSpy](https://github.com/speedyapply/JobSpy/blob/main/LICENSE) MIT license (Cullen Watson) reviewed 2026-12-09; not imported or bundled. No upstream source copied. Proprietary OMEGA code, data and credentials excluded.
 
 Search focus: job search agent, job discovery, Greenhouse API, public job boards, recruitment automation, deduplication, skill filters, location search, Python, local-first, open source. LLM and multi-provider integration are future extensions.
+
+## GOVIND AI LABS portfolio
+
+Public job-board feed normalization and deduplication. Greenhouse adapter live retrieval remains unverified. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

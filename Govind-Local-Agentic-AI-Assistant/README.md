@@ -62,3 +62,7 @@ Original project independently implemented with AI assistance under MIT. [Ollama
 Use synthetic examples, reproduce tests, and submit focused improvements with regression tests. Never submit private prompts or databases.
 
 Search focus: local AI assistant, Ollama, local LLM, agentic AI, Python, SQLite memory, tool approval, human-in-the-loop, document search, privacy-aware local automation.
+
+## GOVIND AI LABS portfolio
+
+Local Ollama chat and approval-gated document search. Optional local model integration; actual Ollama inference remains unverified. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

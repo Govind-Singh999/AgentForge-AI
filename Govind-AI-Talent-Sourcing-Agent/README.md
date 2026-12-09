@@ -39,3 +39,7 @@ Use manual queries only in authorized search tools, subject to their terms and a
 Original implementation with AI assistance, MIT. Uses Python standard-library modules under the [Python distribution license](https://github.com/python/cpython/blob/main/LICENSE). No third-party source or model weights copied or bundled. No affiliation claimed. Proprietary OMEGA source, business data and credentials excluded.
 
 Search focus: talent sourcing, Boolean search generator, recruitment automation, technical skill taxonomy, industry keywords, competitor research workflow, IT staffing, Python, local-first, human-in-the-loop, open source. AI-powered taxonomy expansion is future work.
+
+## GOVIND AI LABS portfolio
+
+Configurable Boolean talent search and industry taxonomy. Manual query planning only; peer companies in fixtures are fictional. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

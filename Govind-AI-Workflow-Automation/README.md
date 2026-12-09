@@ -42,3 +42,7 @@ python -m unittest discover -s tests -v
 Original implementation with AI assistance, MIT. Python standard library and SQLite are provided by the runtime. [n8n license](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) reviewed: Sustainable Use License has use/distribution restrictions and enterprise files have separate terms. No n8n source, workflow format, runtime or compatibility is included or claimed. No upstream affiliation. Proprietary OMEGA source and data excluded.
 
 Search focus: workflow automation, durable workflow engine, Python, SQLite, scheduling, idempotency, retries, human-in-the-loop, local-first automation, business process automation, open source. LLM workflow integration is future work.
+
+## GOVIND AI LABS portfolio
+
+Durable local task scheduling, retries and approval gates. One-shot local jobs; recurring schedules and external integrations are future work. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

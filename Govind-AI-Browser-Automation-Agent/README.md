@@ -54,3 +54,7 @@ Static HTML only. No cookies or sessions are deliberately imported. GET requests
 Original implementation with AI assistance, MIT. [Microsoft Playwright Python](https://github.com/microsoft/playwright-python/blob/main/LICENSE) Apache-2.0 license reviewed on 2026-12-09. Playwright is installed separately, not bundled. Browser binaries and transitive packages have their own notices; review them before redistribution. No upstream source copied and no affiliation claimed. Proprietary OMEGA code and data excluded.
 
 Search focus: Playwright Python, browser automation, AI browser agent roadmap, authorized web extraction, human-in-the-loop, offline rendering, read-only automation, browser security, open source.
+
+## GOVIND AI LABS portfolio
+
+Approval-gated Playwright page extraction. Local synthetic HTTP/browser testing; live authenticated sites are not validated. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

@@ -43,3 +43,7 @@ Text and JSON only, no PDF/DOCX parsing, OCR, natural-language date resolution, 
 Original implementation with AI assistance, MIT. Uses the Python standard library and documented GSA public API schema; no upstream code or data copied. No affiliation with SAM.gov or GSA. Proprietary OMEGA source, data and credentials excluded.
 
 Search focus: government RFP AI agent, procurement automation, SAM.gov, public sector contracting, solicitation review, compliance checklist, amendment tracking, deadline detection, evidence verification, Python, local-first, human-in-the-loop. Generative AI is future work.
+
+## GOVIND AI LABS portfolio
+
+Procurement compliance evidence and deadline review. SAM.gov API contract tested with mocks; no live retrieval or bid submission. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

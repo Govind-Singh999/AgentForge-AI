@@ -1,4 +1,9 @@
-# AgentForge-AI
+# AgentForge-AI | Durable AI Workflow Orchestration & Human Approval
+
+**GOVIND AI LABS — Govind Singh Kushwah**
+
+[Explore all 15 public project tracks](PORTFOLIO.md) · [Maintainer profile](PROFILE.md)
+
 A dependency-aware agent workflow prototype with bounded retries, audit trails and human approval gates.
 
 ```mermaid

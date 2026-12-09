@@ -50,3 +50,7 @@ Use trusted local documents only. This is not a parser sandbox. File size, page 
 Reproduce the tests, use fictional documents and submit focused fixes with regression coverage.
 
 Search focus: document intelligence, PDF extraction, DOCX parser, document search, citation verification, evidence retrieval, Python, pypdf, python-docx, local AI, RAG foundations, open source.
+
+## GOVIND AI LABS portfolio
+
+PDF and DOCX extraction with source-linked evidence. Text extraction and citation verification; OCR and semantic inference are not implemented. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

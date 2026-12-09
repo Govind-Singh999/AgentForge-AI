@@ -49,3 +49,7 @@ Original implementation with AI assistance, MIT license. The upstream [Resume Ma
 Use synthetic test cases, reproduce the benchmark and propose focused improvements with regression tests. Do not submit real resumes or private employer data.
 
 Search focus: resume matcher, ATS, recruitment automation, explainable AI, skill matching, evidence provenance, Python, SQLite, human-in-the-loop, technical skill review. Semantic AI matching is a future extension.
+
+## GOVIND AI LABS portfolio
+
+Explainable technical skill evidence and local review tracking. Lexical skill evidence, not hiring decisions or validated candidate scoring. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

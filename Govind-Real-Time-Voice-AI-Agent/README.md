@@ -52,3 +52,7 @@ Original implementation with AI assistance, MIT. [Vosk API](https://github.com/a
 Use synthetic PCM and consented test inputs. Add tests for latency, audio overflow, echo handling, and model errors. Do not submit private recordings.
 
 Search focus: local voice assistant, real-time voice AI, speech recognition, Vosk, eSpeak, voice activity detection, barge-in, interruption control, offline speech, Python, open source. Generative AI conversation is a future extension.
+
+## GOVIND AI LABS portfolio
+
+Local speech synthesis and interruptible audio processing. Vosk and microphone operation remain unverified. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

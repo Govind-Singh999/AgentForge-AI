@@ -49,3 +49,7 @@ Original implementation with AI assistance, MIT license. Uses Python standard-li
 Use synthetic fixtures and add regression tests. Never commit captured private pages, tokens or personal data.
 
 Search focus: web research agent, evidence retrieval, source citations, citation verification, Python, public web research, human-in-the-loop, robots.txt, local-first, open source. Agentic AI and Crawl4AI integration are future extensions.
+
+## GOVIND AI LABS portfolio
+
+Authorized web evidence retrieval and citation integrity. Static source retrieval with review; no autonomous web discovery. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.

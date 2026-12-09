@@ -47,3 +47,7 @@ Synthetic business data only. Reviewer labels are not authenticated. Local plain
 Original implementation with AI assistance, MIT. Python standard library and SQLite (public domain core) are supplied by the Python runtime. No third-party CRM code copied or bundled. Proprietary OMEGA source, data and credentials excluded.
 
 Search focus: sales intelligence CRM, B2B lead management, opportunity tracking, sales pipeline, follow-up scheduling, human-in-the-loop, duplicate detection, Python, SQLite, local-first, open source. AI-assisted sales analysis is future work.
+
+## GOVIND AI LABS portfolio
+
+Local B2B lead management and sales pipeline tracking. Due task retrieval is implemented; notifications and AI forecasting are not. Explore related public prototypes and evidence in the [GOVIND AI LABS project directory](../PORTFOLIO.md). Maintained by Govind Singh Kushwah with AI assistance.
