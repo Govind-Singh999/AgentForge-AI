@@ -1,0 +1,71 @@
+name: Portfolio regression CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - '.'
+          - 'Govind-AI-Browser-Automation-Agent'
+          - 'Govind-AI-Document-Intelligence'
+          - 'Govind-AI-Job-Search-Agent'
+          - 'Govind-AI-Recruitment-Agent'
+          - 'Govind-AI-Resume-Matcher-ATS'
+          - 'Govind-AI-Sales-Intelligence-CRM'
+          - 'Govind-AI-Talent-Sourcing-Agent'
+          - 'Govind-AI-Web-Research-Agent'
+          - 'Govind-AI-Workflow-Automation'
+          - 'Govind-Government-RFP-AI-Agent'
+          - 'Govind-Local-Agentic-AI-Assistant'
+          - 'Govind-Real-Time-Voice-AI-Agent'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install pytest
+      - name: Install browser test runtime
+        if: matrix.project == 'Govind-AI-Browser-Automation-Agent'
+        run: |
+          python -m pip install -r Govind-AI-Browser-Automation-Agent/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Install document test dependencies
+        if: matrix.project == 'Govind-AI-Document-Intelligence'
+        run: python -m pip install -r Govind-AI-Document-Intelligence/requirements-dev.txt
+      - name: Install speech synthesis runtime
+        if: matrix.project == 'Govind-Real-Time-Voice-AI-Agent'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+          command -v espeak-ng
+      - name: Run project tests
+        working-directory: ${{ matrix.project }}
+        run: python -m pytest -q tests
+  website:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - run: python test_site.py

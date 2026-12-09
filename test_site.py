@@ -1,4 +1,6 @@
 import json
+import os
+import shutil
 import threading
 import urllib.request
 import unittest
@@ -21,7 +23,9 @@ class WebsiteTests(unittest.TestCase):
         cls.thread.start()
         cls.url = f'http://127.0.0.1:{cls.server.server_port}/'
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+        executable = os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
+        options = {'executable_path': executable} if executable else {}
+        cls.browser = cls.pw.chromium.launch(**options)
     @classmethod
     def tearDownClass(cls):
         cls.browser.close(); cls.pw.stop(); cls.server.shutdown(); cls.server.server_close(); cls.thread.join()
