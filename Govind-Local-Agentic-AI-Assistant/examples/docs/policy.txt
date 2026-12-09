@@ -1,0 +1,1 @@
+Synthetic policy: logs retained for 90 days.

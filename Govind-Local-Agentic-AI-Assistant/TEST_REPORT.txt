@@ -1,0 +1,21 @@
+test_approval (test_assistant.Tests.test_approval) ... ok
+test_clear (test_assistant.Tests.test_clear) ... ok
+test_cloud_model_rejected (test_assistant.Tests.test_cloud_model_rejected) ... ok
+test_denial (test_assistant.Tests.test_denial) ... ok
+test_extra_fields (test_assistant.Tests.test_extra_fields) ... ok
+test_http_contract (test_assistant.Tests.test_http_contract) ... ok
+test_malformed (test_assistant.Tests.test_malformed) ... ok
+test_no_evidence_in_memory (test_assistant.Tests.test_no_evidence_in_memory) ... ok
+test_no_hits (test_assistant.Tests.test_no_hits) ... ok
+test_non_text (test_assistant.Tests.test_non_text) ... ok
+test_persistence (test_assistant.Tests.test_persistence) ... ok
+test_reply (test_assistant.Tests.test_reply) ... ok
+test_size_limit (test_assistant.Tests.test_size_limit) ... ok
+test_strict_approval (test_assistant.Tests.test_strict_approval) ... ok
+test_symlink (test_assistant.Tests.test_symlink) ... ok
+test_unknown_action (test_assistant.Tests.test_unknown_action) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.074s
+
+OK
