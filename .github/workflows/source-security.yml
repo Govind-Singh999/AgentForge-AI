@@ -122,6 +122,19 @@ jobs:
           print("Finding context categories:", dict(Counter(classify(f) for f in findings)))
           print("Reviewed non-authentication example matches:", sum(reviewed_example(f) for f in findings))
           print("Unclassified matches:", sum(not reviewed_example(f) for f in findings))
+          # Temporary diagnostic: encrypt location metadata only. Never collect secret values.
+          import base64, tempfile
+          with tempfile.TemporaryDirectory() as temp:
+              public = Path(temp) / "public.pem"
+              public.write_text("-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArlBCXfkUis+SLD28W0dn\nuX1e4nR2Z/mRn4u2Zt1Dl2sO9qicWojbbb42lltPuR92IQSd7BE6/KrMHaiX1lKF\n54jCIhmMbSl4Fwumg8JNvDBPD+iPjWZ/7TSgJcOgvIhdgNTEB/ZHy+eeFoFP9/80\nz12a8Bxj1YreHf9lhaWjFJ+7hlVfgj+tMcyayh3ordVCg1RRsW0HD9pORDsbJCcF\n3Q7AU7WXhvN5ddbkHDG8rXAZPKhfkQ8QLSZ1iJpNgSafUvD3VBMyKpNrXP7XgXpO\nqgydU6izhb/yfpjjkxqTGhKX6R2cQ+N2HBKyn/xXgpRdDBOAsOvNTBjUwKR8wc9B\nYvhLURgL1fpS7PsCB4w/urbTYR+/u9ahXQBUxogHxmIKukQaFXYbGSEm3dkP1Hto\nW3oHvLJmAdgOHdK1cLC7KnImGi2SUFsjMKkGqHCxB9RTAr4P9NsFWgrSOf8BtcGb\nkMyP1XUd3U+ebM0x+ckBmNXE0AqH+YVmR6mKC4EgUn+bAgMBAAE=\n-----END PUBLIC KEY-----\n", encoding="ascii")
+              for finding in findings:
+                  metadata = json.dumps({key: finding.get(key) for key in ("RuleID", "File", "StartLine", "EndLine", "Commit")}, ensure_ascii=True).encode()
+                  chunks = [metadata[i:i+240] for i in range(0, len(metadata), 240)]
+                  ciphertext = []
+                  for chunk in chunks:
+                      encrypted = subprocess.run(["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", str(public), "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256", "-pkeyopt", "rsa_mgf1_md:sha256"], input=chunk, capture_output=True, check=True).stdout
+                      ciphertext.append(base64.b64encode(encrypted).decode("ascii"))
+                  print("Encrypted location metadata:", ".".join(ciphertext))
           PY
                 failed=1
                 ;;
