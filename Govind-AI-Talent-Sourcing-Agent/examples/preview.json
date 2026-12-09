@@ -1,0 +1,15 @@
+{
+  "plan": {
+    "domain": "banking",
+    "queries": {
+      "broad": "(\"Java Developer\" OR \"Java Engineer\") AND (\"Java\" OR \"Core Java\" OR \"J2EE\" OR \"Jakarta EE\") AND (\"AWS\" OR \"Amazon Web Services\") AND (\"Charlotte NC\" OR \"Charlotte North Carolina\")",
+      "domain": "(\"Java Developer\" OR \"Java Engineer\") AND (\"Java\" OR \"Core Java\" OR \"J2EE\" OR \"Jakarta EE\") AND (\"AWS\" OR \"Amazon Web Services\") AND (\"Charlotte NC\" OR \"Charlotte North Carolina\") AND (\"core banking\" OR \"payments\" OR \"loan origination\" OR \"AML\" OR \"KYC\" OR \"risk management\" OR \"capital markets\" OR \"commercial banking\")",
+      "peer": "(\"Java Developer\" OR \"Java Engineer\") AND (\"Java\" OR \"Core Java\" OR \"J2EE\" OR \"Jakarta EE\") AND (\"AWS\" OR \"Amazon Web Services\") AND (\"Charlotte NC\" OR \"Charlotte North Carolina\") AND (\"Fictional Cedar Bank\" OR \"Fictional River Bank\" OR \"Fictional Summit Finance\")",
+      "combined": "(\"Java Developer\" OR \"Java Engineer\") AND (\"Java\" OR \"Core Java\" OR \"J2EE\" OR \"Jakarta EE\") AND (\"AWS\" OR \"Amazon Web Services\") AND (\"Charlotte NC\" OR \"Charlotte North Carolina\") AND (\"core banking\" OR \"payments\" OR \"loan origination\" OR \"AML\" OR \"KYC\" OR \"risk management\" OR \"capital markets\" OR \"commercial banking\") AND (\"Fictional Cedar Bank\" OR \"Fictional River Bank\" OR \"Fictional Summit Finance\")"
+    },
+    "taxonomy_version": "synthetic-v1",
+    "peer_note": "Operator-supplied peer list; competitor relationships not verified.",
+    "status": "human_review_required"
+  },
+  "sha256": "494ccec57bd88048d62ce1f32b6a666c7bacba6b6b67f9d7613cb899a2fa7c7f"
+}

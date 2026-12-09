@@ -1,0 +1,22 @@
+test_approval (test_sourcing.Tests.test_approval) ... ok
+test_changed_plan (test_sourcing.Tests.test_changed_plan) ... ok
+test_combined (test_sourcing.Tests.test_combined) ... ok
+test_dedup (test_sourcing.Tests.test_dedup) ... ok
+test_domain (test_sourcing.Tests.test_domain) ... ok
+test_duplicate_skill (test_sourcing.Tests.test_duplicate_skill) ... ok
+test_four_strategies (test_sourcing.Tests.test_four_strategies) ... ok
+test_injection (test_sourcing.Tests.test_injection) ... ok
+test_invalid_reviewer (test_sourcing.Tests.test_invalid_reviewer) ... ok
+test_location (test_sourcing.Tests.test_location) ... ok
+test_no_location (test_sourcing.Tests.test_no_location) ... ok
+test_peer (test_sourcing.Tests.test_peer) ... ok
+test_review_required (test_sourcing.Tests.test_review_required) ... ok
+test_skill_groups (test_sourcing.Tests.test_skill_groups) ... ok
+test_stability (test_sourcing.Tests.test_stability) ... ok
+test_unknown_domain (test_sourcing.Tests.test_unknown_domain) ... ok
+test_unknown_skill (test_sourcing.Tests.test_unknown_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+OK

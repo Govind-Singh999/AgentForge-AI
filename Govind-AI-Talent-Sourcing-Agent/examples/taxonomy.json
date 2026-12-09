@@ -1,0 +1,20 @@
+{
+  "version": "synthetic-v1",
+  "skills": {
+    "Java": ["Core Java", "J2EE", "Jakarta EE"],
+    "AWS": ["Amazon Web Services"],
+    "Python": ["Python 3"],
+    "SQL": ["Structured Query Language"],
+    "React": ["React.js", "ReactJS"]
+  },
+  "domains": {
+    "banking": {
+      "keywords": ["core banking", "payments", "loan origination", "AML", "KYC", "risk management", "capital markets", "commercial banking"],
+      "peer_companies": ["Fictional Cedar Bank", "Fictional River Bank", "Fictional Summit Finance"]
+    },
+    "healthcare": {
+      "keywords": ["EHR", "HL7", "FHIR", "claims processing", "health informatics", "HIPAA"],
+      "peer_companies": ["Fictional Cedar Health", "Fictional River Medical"]
+    }
+  }
+}
