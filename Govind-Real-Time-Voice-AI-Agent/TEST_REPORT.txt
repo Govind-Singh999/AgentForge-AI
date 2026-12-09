@@ -1,0 +1,19 @@
+test_actual_speech_wav (test_voice.Tests.test_actual_speech_wav) ... ok
+test_config (test_voice.Tests.test_config) ... ok
+test_empty_command (test_voice.Tests.test_empty_command) ... ok
+test_interruption_and_reply (test_voice.Tests.test_interruption_and_reply) ... ok
+test_invalid_frame (test_voice.Tests.test_invalid_frame) ... ok
+test_maximum (test_voice.Tests.test_maximum) ... ok
+test_no_shell_command (test_voice.Tests.test_no_shell_command) ... ok
+test_onset_and_endpoint (test_voice.Tests.test_onset_and_endpoint) ... ok
+test_real_process_cancel (test_voice.Tests.test_real_process_cancel) ... ok
+test_reset (test_voice.Tests.test_reset) ... ok
+test_rms (test_voice.Tests.test_rms) ... ok
+test_short_noise (test_voice.Tests.test_short_noise) ... ok
+test_stop_command (test_voice.Tests.test_stop_command) ... ok
+test_text_limit (test_voice.Tests.test_text_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.015s
+
+OK
