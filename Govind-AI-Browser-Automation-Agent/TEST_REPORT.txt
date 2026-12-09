@@ -1,0 +1,15 @@
+test_content_type (test_browser_agent.BrowserTests.test_content_type) ... ok
+test_real_browser (test_browser_agent.BrowserTests.test_real_browser) ... ok
+test_redirect (test_browser_agent.BrowserTests.test_redirect) ... ok
+test_size (test_browser_agent.BrowserTests.test_size) ... ok
+test_denial (test_browser_agent.Tests.test_denial) ... ok
+test_origin (test_browser_agent.Tests.test_origin) ... ok
+test_strict_approval (test_browser_agent.Tests.test_strict_approval) ... ok
+test_unsafe_urls (test_browser_agent.Tests.test_unsafe_urls) ... ok
+test_wrong_origin (test_browser_agent.Tests.test_wrong_origin) ... ok
+test_wrong_port (test_browser_agent.Tests.test_wrong_port) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.231s
+
+OK
