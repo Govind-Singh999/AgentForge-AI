@@ -1,0 +1,3 @@
+# Verified false positive: historical synthetic local workflow job identifier.
+# Exact commit, path, detection rule and line only; never a global rule exemption.
+fedfee0b44ad8e1c3b5b30c8a92cf8bc70178d10:Govind-AI-Workflow-Automation/examples/intake.json:generic-api-key:1
