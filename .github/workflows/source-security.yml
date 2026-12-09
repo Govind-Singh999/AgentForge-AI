@@ -1,0 +1,63 @@
+name: Source security and secret scanning
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - name: Install pinned scanners
+        run: |
+          python -m pip install bandit==1.8.6
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.2
+      - name: Python SAST (redacted summary)
+        run: |
+          bandit -r . --ignore-nosec --exit-zero -f json -o "$RUNNER_TEMP/bandit.json" > "$RUNNER_TEMP/bandit.log" 2>&1
+          python - <<'PY'
+          import json, os
+          from collections import Counter
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "bandit.json")) as f:
+              report = json.load(f)
+          findings = report["results"]
+          print("SAST severity:", dict(Counter(r["issue_severity"] for r in findings)))
+          print("SAST rule counts:", dict(Counter(r["test_id"] for r in findings)))
+          print("SAST parse errors:", len(report["errors"]))
+          blocked = sum(r["issue_severity"] == "HIGH" and r["issue_confidence"] == "HIGH" for r in findings)
+          print("High severity / high confidence:", blocked)
+          if report["errors"] or blocked:
+              raise SystemExit(1)
+          PY
+      - name: Secret scan (checkout and fetched Git history)
+        if: always()
+        run: |
+          scanner="$RUNNER_TEMP/bin/gitleaks"
+          failed=0
+          for mode in git dir; do
+            rc=0
+            if [ "$mode" = git ]; then
+              "$scanner" git --log-opts="--all" --redact=100 --no-banner --exit-code 3 . > "$RUNNER_TEMP/secret-git.log" 2>&1 || rc=$?
+            else
+              "$scanner" dir --redact=100 --no-banner --exit-code 3 . > "$RUNNER_TEMP/secret-dir.log" 2>&1 || rc=$?
+            fi
+            case "$rc" in
+              0) echo "$mode secret scan: no findings" ;;
+              3) echo "$mode secret scan: potential findings; investigate privately"; failed=1 ;;
+              *) echo "$mode secret scan: execution error ($rc)"; failed=1 ;;
+            esac
+          done
+          exit "$failed"
