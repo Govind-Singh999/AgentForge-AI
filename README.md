@@ -106,3 +106,15 @@ License added 2026-12-09 following the repository owner's request, review of ava
 ## Contribute
 
 [Contribution guide](CONTRIBUTING.md) — reproducible bugs, focused improvements and synthetic regression tests are welcome. See the issue and pull request templates for submission requirements.
+
+
+## Offline model usage budget estimator
+
+Independent standard-library estimator for token-based costs from operator-supplied hypothetical USD rates per million tokens. Cached tokens are a subset of total input tokens. Decimal arithmetic aggregates by model and compares the unrounded estimate to the budget. Reports are not invoices, runtime enforcement or live pricing. No provider calls, subscriptions, taxes, discounts, image/audio units or provider-specific billing rules. Use fictional inputs only.
+
+```sh
+python usage_budget.py examples/model-usage-budget.json
+python -m pytest -q tests/test_usage_budget.py
+```
+
+Local Python 3.13.5: 15 unit tests passed; the fictional example returned $4.625 against $5. Research references: [Ollama](https://github.com/ollama/ollama) (MIT) and [CrewAI](https://github.com/crewAIInc/crewAI) (MIT); root licenses previously reviewed. This adjacent cost-planning utility does not modify or bundle either runtime, upstream models, code, pricing or data. Original contribution uses the existing MIT license.
