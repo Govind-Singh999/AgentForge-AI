@@ -1,0 +1,19 @@
+test_abstain (test_research.Tests.test_abstain) ... ok
+test_deny (test_research.Tests.test_deny) ... ok
+test_extract_and_verify (test_research.Tests.test_extract_and_verify) ... ok
+test_invalid_urls (test_research.Tests.test_invalid_urls) ... ok
+test_multiple_sources (test_research.Tests.test_multiple_sources) ... ok
+test_nonpublic_dns (test_research.Tests.test_nonpublic_dns) ... ok
+test_origin_mismatch (test_research.Tests.test_origin_mismatch) ... ok
+test_parser (test_research.Tests.test_parser) ... ok
+test_public_https_only (test_research.Tests.test_public_https_only) ... ok
+test_redirect (test_research.Tests.test_redirect) ... ok
+test_robots (test_research.Tests.test_robots) ... ok
+test_size (test_research.Tests.test_size) ... ok
+test_tamper (test_research.Tests.test_tamper) ... ok
+test_type (test_research.Tests.test_type) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 7.189s
+
+OK
