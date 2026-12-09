@@ -1,0 +1,1 @@
+{"rates":{"fictional-model":{"input_tokens":"2.00","cached_input_tokens":"0.50","output_tokens":"6.00"}},"usage":[{"model":"fictional-model","input_tokens":1000000,"cached_input_tokens":250000,"output_tokens":500000}],"budget_usd":"5.00"}
