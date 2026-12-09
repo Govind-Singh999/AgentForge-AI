@@ -1,0 +1,56 @@
+name: Dependency audit and SBOM
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: core-test
+            packages: "pytest"
+          - profile: browser-test
+            packages: "pytest -r Govind-AI-Browser-Automation-Agent/requirements.txt"
+          - profile: document-test
+            packages: "pytest -r Govind-AI-Document-Intelligence/requirements-dev.txt"
+          - profile: optional-voice
+            packages: "-r Govind-Real-Time-Voice-AI-Agent/requirements-live.txt"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Resolve Python environment
+        run: |
+          python -m venv .audit-env
+          .audit-env/bin/python -m pip install --upgrade pip
+          .audit-env/bin/python -m pip install ${{ matrix.packages }}
+          python -m pip install pip-audit==2.10.1 cyclonedx-bom==8.0.1
+          mkdir -p audit-evidence
+          .audit-env/bin/python -m pip freeze --all > audit-evidence/resolved.txt
+      - name: Generate CycloneDX SBOM
+        run: |
+          cyclonedx-py environment .audit-env/bin/python --output-format JSON --output-file audit-evidence/sbom.json
+          python -c 'import json; d=json.load(open("audit-evidence/sbom.json")); assert d["bomFormat"]=="CycloneDX"; print("SBOM components:",len(d["components"]))'
+      - name: Audit known Python vulnerabilities
+        run: |
+          SITE=$(.audit-env/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          pip-audit --strict --path "$SITE" --format json --output audit-evidence/vulnerabilities.json
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-${{ matrix.profile }}
+          path: audit-evidence/
+          if-no-files-found: error
+          retention-days: 30
