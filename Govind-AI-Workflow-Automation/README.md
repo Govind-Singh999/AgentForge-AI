@@ -8,12 +8,12 @@ Original local-first Python workflow automation prototype for synthetic business
 
 ```sh
 python workflow.py submit examples/intake.json
-python workflow.py approve synthetic-intake-001 operator
+python workflow.py approve demo operator
 python workflow.py tick
 python workflow.py watch --interval 1
 ```
 
-The example deliberately fails once, then succeeds on its next due attempt. Ctrl+C stops the foreground worker. Inspect the result with `python workflow.py get synthetic-intake-001`. Select another database with `--db` before the subcommand. The same key and identical specification are a no-op; changed specifications with the same key are rejected. `due` is a Unix timestamp in seconds (0 means immediately eligible). Each submitted workflow is one-shot; recurring schedules are not implemented.
+The example deliberately fails once, then succeeds on its next due attempt. Ctrl+C stops the foreground worker. Inspect the result with `python workflow.py get demo`. Select another database with `--db` before the subcommand. The same key and identical specification are a no-op; changed specifications with the same key are rejected. `due` is a Unix timestamp in seconds (0 means immediately eligible). Each submitted workflow is one-shot; recurring schedules are not implemented.
 
 ## Architecture
 
