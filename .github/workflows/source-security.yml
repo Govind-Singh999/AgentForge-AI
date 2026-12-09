@@ -92,6 +92,34 @@ jobs:
                   return isinstance(spec.get("key"), str) and spec["key"] in line and re.match(r'^\s*"key"\s*:', line) is not None
               except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
                   return False
+          # Only report aggregate classification; no path, line, source or credential output.
+          def classify(f):
+              try:
+                  name = Path(f.get("File", ""))
+                  if name.is_absolute():
+                      name = name.relative_to(Path.cwd())
+                  if not name.parts or ".." in name.parts:
+                      return "unavailable"
+                  if f.get("Commit"):
+                      commit = f["Commit"]
+                      if not re.fullmatch("[0-9a-f]{40}", commit):
+                          return "unavailable"
+                      data = subprocess.check_output(["git", "show", commit + ":" + name.as_posix()], stderr=subprocess.DEVNULL)
+                  else:
+                      data = name.read_bytes()
+                  if name.suffix == ".json":
+                      try:
+                          spec = json.loads(data)
+                          if isinstance(spec, dict) and set(spec) == {"key", "due", "approval", "attempts", "retry_delay", "data", "steps"}:
+                              line = data.decode().splitlines()[int(f["StartLine"]) - 1]
+                              if isinstance(spec["key"], str) and spec["key"] in line and re.match(r'^\s*"key"\s*:', line):
+                                  return "workflow identifier"
+                      except (ValueError, TypeError, IndexError, KeyError):
+                          pass
+                  return "test source" if "tests" in name.parts else "other source"
+              except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                  return "unavailable"
+          print("Finding context categories:", dict(Counter(classify(f) for f in findings)))
           print("Reviewed non-authentication example matches:", sum(reviewed_example(f) for f in findings))
           print("Unclassified matches:", sum(not reviewed_example(f) for f in findings))
           PY
