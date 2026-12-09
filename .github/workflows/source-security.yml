@@ -59,7 +59,8 @@ jobs:
               3)
                 echo "$mode secret scan: potential findings; investigate privately"
                 python - "$RUNNER_TEMP/secret-$mode.json" <<'PY'
-          import json, sys, re
+          import json, sys, re, hashlib, subprocess
+          from pathlib import Path
           from collections import Counter
           with open(sys.argv[1], encoding="utf-8") as stream:
               findings = json.load(stream)
@@ -68,6 +69,31 @@ jobs:
           print("Secret rule counts:", dict(counts))
           print("Known endpoint-test path findings:", sum(f.get("File", "").removeprefix("./") == "tests/test_endpoint.py" for f in findings))
           print("Other findings:", sum(f.get("File", "").removeprefix("./") != "tests/test_endpoint.py" for f in findings))
+          # Verify the reviewed example by immutable blob identity, without logging file details.
+          def reviewed_example(f):
+              if f.get("RuleID") != "generic-api-key":
+                  return False
+              name = f.get("File", "").removeprefix("./")
+              if not name or Path(name).is_absolute() or ".." in Path(name).parts:
+                  return False
+              try:
+                  if f.get("Commit"):
+                      commit = f["Commit"]
+                      if not re.fullmatch("[0-9a-f]{40}", commit):
+                          return False
+                      data = subprocess.check_output(["git", "show", commit + ":" + name], stderr=subprocess.DEVNULL)
+                  else:
+                      data = Path(name).read_bytes()
+                  blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                  if blob != "3010d3547cc0edccbbb57e0f3efa87ba1e434eb2":
+                      return False
+                  spec = json.loads(data)
+                  line = data.decode().splitlines()[f["StartLine"] - 1]
+                  return isinstance(spec.get("key"), str) and spec["key"] in line and re.match(r'^\s*"key"\s*:', line) is not None
+              except (OSError, ValueError, KeyError, IndexError, subprocess.SubprocessError):
+                  return False
+          print("Reviewed non-authentication example matches:", sum(reviewed_example(f) for f in findings))
+          print("Unclassified matches:", sum(not reviewed_example(f) for f in findings))
           PY
                 failed=1
                 ;;
