@@ -1,0 +1,18 @@
+test_abstain (test_documents.Tests.test_abstain) ... ok
+test_benchmark (test_documents.Tests.test_benchmark) ... ok
+test_blank_pdf (test_documents.Tests.test_blank_pdf) ... ok
+test_changed_document (test_documents.Tests.test_changed_document) ... ok
+test_docx_paragraph (test_documents.Tests.test_docx_paragraph) ... ok
+test_encrypted (test_documents.Tests.test_encrypted) ... ok
+test_input_validation (test_documents.Tests.test_input_validation) ... ok
+test_oversized (test_documents.Tests.test_oversized) ... ok
+test_pdf_pages (test_documents.Tests.test_pdf_pages) ... ok
+test_search (test_documents.Tests.test_search) ... ok
+test_table (test_documents.Tests.test_table) ... ok
+test_tampered (test_documents.Tests.test_tampered) ... ok
+test_unsupported (test_documents.Tests.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.559s
+
+OK
