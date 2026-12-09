@@ -1,0 +1,19 @@
+test_approval (test_workflow.Tests.test_approval) ... ok
+test_concurrent_workers (test_workflow.Tests.test_concurrent_workers) ... ok
+test_conflict (test_workflow.Tests.test_conflict) ... ok
+test_denial (test_workflow.Tests.test_denial) ... ok
+test_duplicate (test_workflow.Tests.test_duplicate) ... ok
+test_exhausted (test_workflow.Tests.test_exhausted) ... ok
+test_no_reapproval (test_workflow.Tests.test_no_reapproval) ... ok
+test_reopen (test_workflow.Tests.test_reopen) ... ok
+test_required (test_workflow.Tests.test_required) ... ok
+test_retry_delay (test_workflow.Tests.test_retry_delay) ... ok
+test_rollback (test_workflow.Tests.test_rollback) ... ok
+test_scheduling (test_workflow.Tests.test_scheduling) ... ok
+test_unknown_action (test_workflow.Tests.test_unknown_action) ... ok
+test_validation (test_workflow.Tests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.088s
+
+OK

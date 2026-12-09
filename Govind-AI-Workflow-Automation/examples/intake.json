@@ -1,0 +1,1 @@
+{"key":"synthetic-intake-001","due":0,"approval":true,"attempts":3,"retry_delay":1,"data":{"title":"  java developer  ","location":"Synthetic City"},"steps":[{"action":"trim","field":"title"},{"action":"require","field":"location"},{"action":"uppercase","field":"title"},{"action":"fail_once","field":"title"}]}
