@@ -1,0 +1,49 @@
+{
+  "source": "https://example.com/synthetic-rfp",
+  "requirements": [
+    {
+      "url": "https://example.com/synthetic-rfp",
+      "sha256": "d3a2aa774ecb986b24f9304c2a130a2e3d3b4a7a05571bb53a2600c533ea18dc",
+      "line": 2,
+      "excerpt": "The vendor must provide a technical proposal.",
+      "state": "human_review_required"
+    },
+    {
+      "url": "https://example.com/synthetic-rfp",
+      "sha256": "d3a2aa774ecb986b24f9304c2a130a2e3d3b4a7a05571bb53a2600c533ea18dc",
+      "line": 3,
+      "excerpt": "A signed pricing schedule is required.",
+      "state": "human_review_required"
+    }
+  ],
+  "deadlines": [
+    {
+      "url": "https://example.com/synthetic-rfp",
+      "sha256": "d3a2aa774ecb986b24f9304c2a130a2e3d3b4a7a05571bb53a2600c533ea18dc",
+      "line": 4,
+      "excerpt": "Proposal due: 2027-01-15T17:00:00-05:00",
+      "raw": "2027-01-15T17:00:00-05:00",
+      "utc": "2027-01-15T22:00:00+00:00",
+      "state": "offset_parsed"
+    },
+    {
+      "url": "https://example.com/synthetic-rfp",
+      "sha256": "d3a2aa774ecb986b24f9304c2a130a2e3d3b4a7a05571bb53a2600c533ea18dc",
+      "line": 6,
+      "excerpt": "Response deadline: 2027-01-22T17:00:00-05:00",
+      "raw": "2027-01-22T17:00:00-05:00",
+      "utc": "2027-01-22T22:00:00+00:00",
+      "state": "offset_parsed"
+    }
+  ],
+  "amendment_flags": [
+    {
+      "url": "https://example.com/synthetic-rfp",
+      "sha256": "d3a2aa774ecb986b24f9304c2a130a2e3d3b4a7a05571bb53a2600c533ea18dc",
+      "line": 5,
+      "excerpt": "Amendment 1: verify all changes with the issuing agency."
+    }
+  ],
+  "deadline_conflict": true,
+  "status": "human_review_required"
+}

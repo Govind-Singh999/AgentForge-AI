@@ -1,0 +1,20 @@
+test_ambiguous (test_rfp.Tests.test_ambiguous) ... ok
+test_amendment (test_rfp.Tests.test_amendment) ... ok
+test_api_contract (test_rfp.Tests.test_api_contract) ... ok
+test_changed_file (test_rfp.Tests.test_changed_file) ... ok
+test_conflict (test_rfp.Tests.test_conflict) ... ok
+test_deadline_offset (test_rfp.Tests.test_deadline_offset) ... ok
+test_denied (test_rfp.Tests.test_denied) ... ok
+test_evidence (test_rfp.Tests.test_evidence) ... ok
+test_human_review (test_rfp.Tests.test_human_review) ... ok
+test_invalid_date (test_rfp.Tests.test_invalid_date) ... ok
+test_notices (test_rfp.Tests.test_notices) ... ok
+test_requirements (test_rfp.Tests.test_requirements) ... ok
+test_secret_error (test_rfp.Tests.test_secret_error) ... ok
+test_tamper (test_rfp.Tests.test_tamper) ... ok
+test_urls (test_rfp.Tests.test_urls) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.009s
+
+OK
