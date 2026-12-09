@@ -1,0 +1,21 @@
+test_alias (test_matcher.Tests.test_alias) ... ok
+test_benchmark (test_matcher.Tests.test_benchmark) ... ok
+test_boundary (test_matcher.Tests.test_boundary) ... ok
+test_duplicate (test_matcher.Tests.test_duplicate) ... ok
+test_empty (test_matcher.Tests.test_empty) ... ok
+test_empty_benchmark (test_matcher.Tests.test_empty_benchmark) ... ok
+test_evidence_limit (test_matcher.Tests.test_evidence_limit) ... ok
+test_human_review (test_matcher.Tests.test_human_review) ... ok
+test_id (test_matcher.Tests.test_id) ... ok
+test_mixed (test_matcher.Tests.test_mixed) ... ok
+test_negation (test_matcher.Tests.test_negation) ... ok
+test_persistent_review (test_matcher.Tests.test_persistent_review) ... ok
+test_preferred (test_matcher.Tests.test_preferred) ... ok
+test_provenance (test_matcher.Tests.test_provenance) ... ok
+test_punctuation (test_matcher.Tests.test_punctuation) ... ok
+test_unknown (test_matcher.Tests.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.009s
+
+OK

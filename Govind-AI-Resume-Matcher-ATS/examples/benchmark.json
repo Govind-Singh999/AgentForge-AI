@@ -1,0 +1,8 @@
+[
+{"job":{"required":["java","javascript"]},"candidate":{"id":"SYN-001","technical_evidence":["JavaScript only."]},"expected":{"java":"not_found","javascript":"mention"}},
+{"job":{"required":["aws","react"]},"candidate":{"id":"SYN-002","technical_evidence":["No AWS experience.","React project."]},"expected":{"aws":"negation_context","react":"mention"}},
+{"job":{"required":["c++","c#"]},"candidate":{"id":"SYN-003","technical_evidence":["C++ coursework."]},"expected":{"c++":"mention","c#":"not_found"}},
+{"job":{"required":["aws"]},"candidate":{"id":"SYN-004","technical_evidence":["AWS project.","No AWS certification."]},"expected":{"aws":"mixed_context"}},
+{"job":{"required":["kubernetes","python"]},"candidate":{"id":"SYN-005","technical_evidence":["K8s and Python."]},"expected":{"kubernetes":"mention","python":"mention"}},
+{"job":{"required":["java","aws"]},"candidate":{"id":"SYN-006","technical_evidence":["Java experience but no AWS experience."]},"expected":{"java":"mention","aws":"negation_context"}}
+]
