@@ -1,0 +1,34 @@
+{
+  "name": "govind-ai-brain",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-11",
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.8-flash",
+    "QWEN_MODEL": "@cf/qwen/qwen3.8-27b",
+    "ENABLE_QWEN_BACKUP": "false"
+  },
+  "ratelimits": [
+    {
+      "name": "CLIENT_LIMIT",
+      "namespace_id": "196201",
+      "simple": {
+        "limit": 6,
+        "period": 60
+      }
+    },
+    {
+      "name": "GLOBAL_LIMIT",
+      "namespace_id": "196202",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "observability": {
+    "enabled": false
+  }
+}
