@@ -1,8 +1,39 @@
-# GOVIND AI LABS | AI Engineering, Recruitment Automation & Responsible AI
+# GOVIND AI LABS | Applied AI Research & Engineering
 
-**Maintained by [Govind Singh Kushwah](https://github.com/Govind-Singh999)** — business development and professional services experience applied to AI-assisted software prototyping, IT staffing workflows and governance research.
+**Independent Research & Development in Artificial Intelligence, Agentic Systems, Intelligent Automation & Responsible AI**
 
-This directory connects 15 public project tracks: four standalone repositories and eleven projects currently hosted in AgentForge-AI. The implementations are AI-assisted educational prototypes; use the code, fixtures, tests and documented limitations to assess each project. Most use deterministic logic; the word agent in a project name does not imply autonomous LLM execution.
+**Research Lead & Creator:** [Govind Singh Kushwah](https://github.com/Govind-Singh999)
+
+GOVIND AI LABS is an independent, AI-assisted research and engineering initiative focused on translating artificial intelligence concepts into practical, inspectable software. It connects business-domain experience in technology services and IT staffing with software experimentation, intelligent workflow design and responsible AI governance. The objective is to build a reproducible foundation for applied AI: research a problem, design a prototype, test its behavior, document evidence and limitations, and improve it through controlled iterations.
+
+## Research vision
+
+The initiative explores how AI-enabled systems can help organizations reduce repetitive work, retrieve trustworthy information, review technical evidence and coordinate complex workflows while retaining human oversight. Its long-term direction is modular AI applications with measurable quality, privacy-conscious data handling, auditable decisions and reliable recovery. It is an independent project portfolio, not a claim of an incorporated research institution, a staffed laboratory or a certified enterprise platform.
+
+## Core research domains
+
+| Research domain | Focus and practical relevance |
+| --- | --- |
+| Agentic AI & orchestration | Dependency-aware workflows, approval gates, retry policies, checkpoint integrity and recovery. |
+| Recruitment & talent intelligence | Explainable skill mentions, Boolean sourcing, document structure and recruiter-reviewed evidence; no automated hiring decisions. |
+| Government procurement | Offline tender snapshot comparison, compliance topics, deadline tracking and research adapters. Live access remains subject to authorization and verification. |
+| Knowledge systems & document intelligence | Retrieval, citation integrity, document parsing and evidence-grounded search. |
+| Responsible AI & governance | Privacy indicators, policy evaluation, prompt-risk research, licensing and reproducible quality checks. |
+| Voice, sales and infrastructure | Experimental audio processing, CRM workflows, API contracts and supporting engineering utilities. |
+
+## Research and engineering methodology
+
+1. Define a narrow problem and explicit acceptance criteria.
+2. Research documented approaches and respect applicable licenses and attribution.
+3. Build small, modular prototypes using synthetic or authorized inputs.
+4. Use reproducible tests, benchmark fixtures and documented limitations.
+5. Record evidence, preserve human approval for consequential actions and improve through controlled releases.
+
+## Public portfolio and maturity
+
+The GitHub inventory reviewed on 11 December 2026 contained **166 public repositories**. The core directory below covers **15 public project tracks**, with supporting utilities linked separately. Repository count is not a count of independent finished applications. Many implementations are deterministic research prototypes; optional LLM inference, hosted services, independent security assessment and commercial acceptance are not established across the portfolio. The public directory is a research showcase, not a production software release.
+
+[Browse the public project directory](https://github.com/Govind-Singh999?tab=repositories) · [Website source](docs/index.html)
 
 ## Project directory
 
@@ -32,6 +63,37 @@ This directory connects 15 public project tracks: four standalone repositories a
 | [Resume Parser GUI](https://github.com/Govind-Singh999/Resume-Parser-with-GUI-and-CSV-Export) | PDF/DOCX resume extraction using pyresparser |
 | [AI Energy Intelligence](https://github.com/Govind-Singh999/AI-Energy-Intelligence) | Scenario-based data center energy and cost modeling |
 | [GIF-10](https://github.com/Govind-Singh999/GIF-10-AI-Governance-Framework) | Proposed AI authority and assurance research framework |
+
+## Selected supporting utilities
+
+The existing project directory above remains the primary portfolio. The following public repositories are small, separate utilities; they are not additional copies of the flagship applications.
+
+| Utility | Scope |
+| --- | --- |
+| [Skills Evidence Matcher](https://github.com/Govind-Singh999/skills-evidence-matcher) | Explicit skill mentions; human review required |
+| [Procurement Notice Change Tracker](https://github.com/Govind-Singh999/Procurement-Notice-Change-Tracker) | Compare authorized offline notice snapshots; no live portal access |
+| [Procurement Deadline Calendar](https://github.com/Govind-Singh999/Procurement-Deadline-Calendar) | Classify fictional tender deadlines using explicit UTC times |
+| [Agent Task DAG](https://github.com/Govind-Singh999/agent-task-dag) | Dependency ordering and failure propagation |
+| [Agent Retry Controller](https://github.com/Govind-Singh999/agent-retry-controller) | Bounded retry planning; does not execute arbitrary actions |
+| [Agent Checkpoint Integrity Validator](https://github.com/Govind-Singh999/Agent-Checkpoint-Integrity-Validator) | Detect inconsistent checkpoint chains; does not authenticate logs |
+
+Use the standalone [Recruitment Agent](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent) as the primary reference for that project. Its related copy in this repository is retained; do not count the two as independent applications.
+
+## Verification and release status
+
+As of 11 December 2026, existing GitHub Actions results for the selected public repositories were reviewed. These are historical runs on their respective main-branch revisions, not new tests of this documentation change.
+
+| Public repository | Regression | Source security | Dependency audit |
+| --- | --- | --- | --- |
+| AgentForge-AI | [Passed](https://github.com/Govind-Singh999/AgentForge-AI/actions/runs/48426759678) | [Passed](https://github.com/Govind-Singh999/AgentForge-AI/actions/runs/48426759633) | [Passed](https://github.com/Govind-Singh999/AgentForge-AI/actions/runs/48426759525) |
+| Recruitment Agent | [Passed](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent/actions/runs/48425345111) | [Passed](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent/actions/runs/48425345363) | [Passed](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent/actions/runs/48425345641) |
+| Enterprise RAG Engine | [Passed](https://github.com/Govind-Singh999/Enterprise-RAG-Engine/actions/runs/48423507659) | [Passed](https://github.com/Govind-Singh999/Enterprise-RAG-Engine/actions/runs/48423507579) | [Passed](https://github.com/Govind-Singh999/Enterprise-RAG-Engine/actions/runs/48423507563) |
+| AI Governance Lab | [Passed](https://github.com/Govind-Singh999/AI-Governance-Lab/actions/runs/48426530641) | [Passed](https://github.com/Govind-Singh999/AI-Governance-Lab/actions/runs/48426530794) | [Passed](https://github.com/Govind-Singh999/AI-Governance-Lab/actions/runs/48426530876) |
+| Procurement Notice Change Tracker | [Passed](https://github.com/Govind-Singh999/Procurement-Notice-Change-Tracker/actions/runs/48467686125) | Not established | Not established |
+
+The checked flagship root licenses state MIT. Repository licenses do not automatically clear third-party libraries, model weights, data, assets or upstream obligations. CI success is limited to its configured checks and does not establish independent security certification or commercial readiness. No real candidate data or automated hiring decisions should be used in these prototypes.
+
+The existing [static website source](docs/index.html) and [deployment instructions](DEPLOY.md) are available in this repository. This directory update does not deploy a website or a hosted demo.
 
 ## Reproducible evidence
 
