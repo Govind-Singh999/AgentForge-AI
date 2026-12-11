@@ -20,6 +20,12 @@ All 166 catalogued public repositories are grouped across eight technical divisi
 - [AI Research Center](https://govind-singh999.github.io/AgentForge-AI/network/research-center/) — 18 primary repositories
 - [AI Developer Studio](https://govind-singh999.github.io/AgentForge-AI/network/developer-studio/) — 38 primary repositories
 
+## Open-source research and development mission
+
+GOVIND AI LABS is an independent open-source-oriented AI research and development initiative led by Govind Singh Kushwah. Its purpose is to translate emerging AI ideas into inspectable, reproducible software experiments that address practical business and engineering problems. The public network organizes 166 repositories across eight technical research divisions, connecting research questions, implementation evidence, documentation, limitations and collaboration opportunities.
+
+Open-source reuse is governed by each repository’s actual license and attribution. Public availability alone does not establish permission to reuse. The portfolio prioritizes human oversight, reproducibility, privacy-conscious design and transparent release evidence. It is not a claim of a staffed institution, a certified commercial platform or independently peer-reviewed research.
+
 ## Research vision
 
 The initiative explores how AI-enabled systems can help organizations reduce repetitive work, retrieve trustworthy information, review technical evidence and coordinate complex workflows while retaining human oversight. Its long-term direction is modular AI applications with measurable quality, privacy-conscious data handling, auditable decisions and reliable recovery. It is an independent project portfolio, not a claim of an incorporated research institution, a staffed laboratory or a certified enterprise platform.
