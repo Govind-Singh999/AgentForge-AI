@@ -92,6 +92,7 @@ class WebsiteTests(unittest.TestCase):
         self.page.get_by_text('166 public repositories', exact=False).last.wait_for()
         self.assertIn('166 public repositories', self.page.locator('#lab-transcript').inner_text())
         self.assertFalse(self.page.locator('#lab-public-consent').is_checked())
+        self.page.locator('details.lab-advanced summary').click()
         self.page.locator('#lab-access-mode').select_option('local')
         self.page.locator('#lab-message').fill('search agent')
         self.page.locator('#lab-message').press('Enter')
@@ -130,6 +131,7 @@ class WebsiteTests(unittest.TestCase):
         page.wait_for_function("document.querySelector('#assistant').dataset.state === 'speaking'")
         page.evaluate('window.fakeUtterance.onend()')
         page.wait_for_function("document.querySelector('#assistant').dataset.state === 'listening'")
+        page.locator('details.lab-advanced summary').click()
         page.locator('#lab-access-mode').select_option('local')
         return page
 
