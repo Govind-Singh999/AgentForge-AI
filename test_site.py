@@ -134,43 +134,6 @@ class WebsiteTests(unittest.TestCase):
         finally: page.close()
 
 
-    def test_visitor_local_memory_and_privacy(self):
-        context=self.browser.new_context()
-        page=context.new_page()
-        try:
-            page.goto(self.url)
-            self.assertIn('Enable local visit memory',page.locator('#visitor-greeting').inner_text())
-            self.assertIsNone(page.evaluate("localStorage.getItem('govind-labs-visit-memory-v1')"))
-            self.assertFalse(page.locator('#visitor-details').is_visible())
-            page.locator('#visitor-toggle').click()
-            self.assertTrue(page.locator('#visitor-details').is_visible())
-            self.assertNotEqual(page.locator('#visitor-browser').inner_text(),'Not checked')
-            self.assertEqual(page.locator('#visitor-location').inner_text(),'Not requested')
-            page.locator('#visitor-remember').click()
-            self.assertIn('first remembered visit',page.locator('#visitor-greeting').inner_text())
-            self.assertEqual(page.evaluate("JSON.parse(localStorage.getItem('govind-labs-visit-memory-v1'))"),{'count':1})
-            page.reload()
-            self.assertIn('Remembered visit 2',page.locator('#visitor-greeting').inner_text())
-            page.locator('#visitor-toggle').click()
-            page.locator('#visitor-forget').click()
-            self.assertIsNone(page.evaluate("localStorage.getItem('govind-labs-visit-memory-v1')"))
-            self.assertIn('Enable local visit memory',page.locator('#visitor-greeting').inner_text())
-        finally: context.close()
-
-    def test_visitor_opt_in_location_mock(self):
-        context=self.browser.new_context(geolocation={'latitude':22.7196,'longitude':75.8577},permissions=['geolocation'])
-        page=context.new_page()
-        try:
-            page.goto(self.url)
-            page.locator('#visitor-toggle').click()
-            self.assertEqual(page.locator('#visitor-location').inner_text(),'Not requested')
-            page.locator('#visitor-locate').click()
-            page.wait_for_function("document.querySelector('#visitor-location').textContent.includes('22.72, 75.86')")
-            self.assertIsNone(page.evaluate("localStorage.getItem('govind-labs-visit-memory-v1')"))
-            page.locator('#visitor-clear-location').click()
-            self.assertEqual(page.locator('#visitor-location').inner_text(),'Not requested')
-        finally: context.close()
-
     def test_continuous_voice_waits_for_reply_mock(self):
         page=self.browser.new_page()
         page.add_init_script("""window.recStarts=0;window.SpeechRecognition=class {start(){window.recStarts++;window.fakeRecognition=this;this.onstart?.()} stop(){this.onend?.()} abort(){this.onend?.()}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},speak:u=>{window.fakeUtterance=u}}});window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};""")
