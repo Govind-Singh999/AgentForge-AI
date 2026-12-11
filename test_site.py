@@ -73,4 +73,64 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.page.locator('script[src],link[rel=stylesheet],iframe,form').count(),0)
         self.assertFalse(self.errors)
 
+
+    def test_global_catalog_and_theme(self):
+        self.assertEqual(self.page.locator('#lab-results .lab-result').count(), 166)
+        self.page.locator('#lab-query').fill('agent')
+        n = self.page.locator('#lab-results .lab-result').count()
+        self.assertGreater(n, 0); self.assertLess(n, 166)
+        self.page.locator('#lab-category').select_option('agentic-ai')
+        self.assertGreater(self.page.locator('#lab-results .lab-result').count(), 0)
+        self.page.locator('#lab-reset').click()
+        self.assertEqual(self.page.locator('#lab-results .lab-result').count(), 166)
+        self.page.locator('[data-lab-theme-toggle]').click()
+        self.assertEqual(self.page.locator('html').get_attribute('data-lab-theme'),'dark')
+        self.page.locator('[data-lab-theme-toggle]').click()
+        self.assertEqual(self.page.locator('html').get_attribute('data-lab-theme'),'light')
+        self.assertFalse(self.errors)
+    def test_assistant_text_and_controls(self):
+        self.page.locator('#lab-assistant-launch').click()
+        self.assertTrue(self.page.locator('#assistant').is_visible())
+        self.page.locator('#lab-message').fill('count repositories')
+        self.page.locator('#lab-send').click()
+        self.assertIn('166 public repositories', self.page.locator('#lab-transcript').inner_text())
+        self.page.locator('#lab-message').fill('search agent')
+        self.page.locator('#lab-message').press('Enter')
+        self.assertGreater(self.page.locator('#lab-transcript a').count(),0)
+        self.page.locator('#lab-language').select_option('hi-IN')
+        self.page.locator('#lab-message').fill('खोजो एजेंट')
+        self.page.locator('#lab-send').click()
+        self.assertIn('प्रोजेक्ट मिले',self.page.locator('#lab-transcript').inner_text())
+        self.page.locator('#lab-stop').click()
+        self.assertEqual(self.page.locator('#assistant').get_attribute('data-state'),'idle')
+        self.page.locator('#lab-close').click()
+        self.assertFalse(self.page.locator('#assistant').is_visible())
+        self.assertFalse(self.errors)
+    def test_network_premium_layout(self):
+        paths=['index.html']+[str(p.relative_to(ROOT)) for p in sorted((ROOT/'network').glob('*/index.html'))]+['blog/index.html']
+        for path in paths:
+            self.page.set_content((ROOT/path).read_text(encoding='utf-8'))
+            self.assertEqual(self.page.locator('.lab-float .lab-wa').get_attribute('href'),'https://wa.me/918602947815')
+            self.assertGreaterEqual(self.page.locator('.lab-footer-links a').count(),20)
+            for width in (320,375,768,1024,1440):
+                self.page.set_viewport_size({'width':width,'height':900})
+                self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(path,width))
+        self.assertFalse(self.errors)
+    def test_assistant_voice_lifecycle_mock(self):
+        # Exercise speech lifecycle with a deterministic browser mock; no actual microphone or speech service.
+        page=self.browser.new_page()
+        page.add_init_script("""window.SpeechRecognition=class {start(){window.fakeRecognition=this;this.onstart?.()} stop(){this.onend?.()} abort(){this.onend?.()}};""")
+        try:
+            page.goto(self.url)
+            page.locator('#lab-assistant-launch').click()
+            page.locator('#lab-mic').click()
+            self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'listening')
+            page.evaluate("window.fakeRecognition.onresult({resultIndex:0,results:[[{transcript:'search agent'}]]})")
+            self.assertIn('Found',page.locator('#lab-transcript').inner_text())
+            page.locator('#lab-stop').click()
+            self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'idle')
+            page.locator('#lab-close').click()
+            self.assertFalse(page.locator('#assistant').is_visible())
+        finally: page.close()
+
 if __name__ == '__main__': unittest.main(verbosity=2)
