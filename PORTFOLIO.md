@@ -1,10 +1,22 @@
-# GOVIND AI LABS | Applied AI Research & Engineering
+# GOVIND AI LABS | Advanced Artificial Intelligence Research & Development (R&D) Center
 
 **Independent Research & Development in Artificial Intelligence, Agentic Systems, Intelligent Automation & Responsible AI**
 
-**Research Lead & Creator:** [Govind Singh Kushwah](https://github.com/Govind-Singh999)
+**AI Strategy & Enterprise Transformation Leader:** [Govind Singh Kushwah](https://github.com/Govind-Singh999)
 
 GOVIND AI LABS is an independent, AI-assisted research and engineering initiative focused on translating artificial intelligence concepts into practical, inspectable software. It connects business-domain experience in technology services and IT staffing with software experimentation, intelligent workflow design and responsible AI governance. The objective is to build a reproducible foundation for applied AI: research a problem, design a prototype, test its behavior, document evidence and limitations, and improve it through controlled iterations.
+
+## Global mission & developer enablement
+
+GOVIND AI LABS is an independent, open-source-oriented Artificial Intelligence Research & Development (R&D) initiative dedicated to exploring advanced AI technologies, developing practical software prototypes and accelerating enterprise AI adoption.
+
+The initiative brings together 166 public GitHub repositories, 15 core research tracks and 10 interconnected research websites, creating a multidisciplinary technology ecosystem focused on intelligent automation, agentic systems, business transformation and responsible innovation.
+
+Our mission is to bridge advanced AI research with real-world business challenges across India, the United States and the global technology ecosystem, while empowering developers worldwide through accessible research, reusable open-source resources, technical documentation and collaborative innovation.
+
+This is an independent personal research portfolio, not a separate commercial employer, incorporated research institution, staffed laboratory, or certified enterprise platform. No affiliation, partnership, endorsement, client deployment or employment relationship with the organizations referenced below is implied. Enterprise AI solutions are research and prototype directions; production delivery requires separate validation, authorization and appropriate agreements.
+
+[Global research domains and technology references](https://govind-singh999.github.io/AgentForge-AI/#research-domains) · [Research & Insights Blog](https://govind-singh999.github.io/AgentForge-AI/blog/) · [LinkedIn](https://www.linkedin.com/in/govind-singh-kushwah-502038165/)
 
 ## Connected research websites
 
