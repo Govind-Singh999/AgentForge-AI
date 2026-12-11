@@ -1,2 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://govind-singh999.github.io/AgentForge-AI/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/personal/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/agentic-ai/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/recruitment-ai/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/government-intelligence/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/enterprise-ai/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/ai-governance/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/document-intelligence/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/research-center/</loc></url>
+  <url><loc>https://govind-singh999.github.io/AgentForge-AI/network/developer-studio/</loc></url>
+</urlset>

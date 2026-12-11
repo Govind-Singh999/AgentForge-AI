@@ -6,6 +6,20 @@
 
 GOVIND AI LABS is an independent, AI-assisted research and engineering initiative focused on translating artificial intelligence concepts into practical, inspectable software. It connects business-domain experience in technology services and IT staffing with software experimentation, intelligent workflow design and responsible AI governance. The objective is to build a reproducible foundation for applied AI: research a problem, design a prototype, test its behavior, document evidence and limitations, and improve it through controlled iterations.
 
+## Connected research websites
+
+All 166 catalogued public repositories are grouped across eight technical divisions, with a personal portfolio and a central hub. Links are intended for the GitHub Pages deployment.
+
+- [Personal Professional Website](https://govind-singh999.github.io/AgentForge-AI/network/personal/)
+- [Agentic AI Research](https://govind-singh999.github.io/AgentForge-AI/network/agentic-ai/) — 21 primary repositories
+- [Recruitment AI](https://govind-singh999.github.io/AgentForge-AI/network/recruitment-ai/) — 22 primary repositories
+- [Government Intelligence](https://govind-singh999.github.io/AgentForge-AI/network/government-intelligence/) — 15 primary repositories
+- [Enterprise AI](https://govind-singh999.github.io/AgentForge-AI/network/enterprise-ai/) — 13 primary repositories
+- [AI Governance](https://govind-singh999.github.io/AgentForge-AI/network/ai-governance/) — 16 primary repositories
+- [Document Intelligence](https://govind-singh999.github.io/AgentForge-AI/network/document-intelligence/) — 23 primary repositories
+- [AI Research Center](https://govind-singh999.github.io/AgentForge-AI/network/research-center/) — 18 primary repositories
+- [AI Developer Studio](https://govind-singh999.github.io/AgentForge-AI/network/developer-studio/) — 38 primary repositories
+
 ## Research vision
 
 The initiative explores how AI-enabled systems can help organizations reduce repetitive work, retrieve trustworthy information, review technical evidence and coordinate complex workflows while retaining human oversight. Its long-term direction is modular AI applications with measurable quality, privacy-conscious data handling, auditable decisions and reliable recovery. It is an independent project portfolio, not a claim of an incorporated research institution, a staffed laboratory or a certified enterprise platform.
