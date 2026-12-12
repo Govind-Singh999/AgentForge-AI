@@ -33,8 +33,8 @@ class WebsiteTests(unittest.TestCase):
         self.page = self.browser.new_page(viewport={'width':1440,'height':900})
         self.errors=[]
         self.page.on('pageerror', lambda e: self.errors.append(str(e)))
-        self.page.route('**/*', lambda r: r.abort())
-        self.page.set_content((ROOT / 'index.html').read_text(encoding='utf-8'))
+        self.page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(self.url) else r.abort())
+        self.page.goto(self.url)
     def tearDown(self): self.page.close()
     def test_tracks(self):
         self.assertEqual(self.page.locator('[data-track=core]').count(),15)
@@ -93,13 +93,17 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue(self.page.locator('#assistant').is_visible())
         self.page.locator('#lab-message').fill('count repositories')
         self.page.locator('#lab-send').click()
+        self.page.locator('#lab-transcript').get_by_text('166 public repositories', exact=False).wait_for()
         self.assertIn('166 public repositories', self.page.locator('#lab-transcript').inner_text())
         self.page.locator('#lab-message').fill('search agent')
         self.page.locator('#lab-message').press('Enter')
+        self.page.locator('#lab-transcript a').first.wait_for()
         self.assertGreater(self.page.locator('#lab-transcript a').count(),0)
+        self.page.locator('.lab-advanced summary').click()
         self.page.locator('#lab-language').select_option('hi-IN')
         self.page.locator('#lab-message').fill('खोजो एजेंट')
         self.page.locator('#lab-send').click()
+        self.page.locator('#lab-transcript').get_by_text('प्रोजेक्ट मिले', exact=False).wait_for()
         self.assertIn('प्रोजेक्ट मिले',self.page.locator('#lab-transcript').inner_text())
         self.page.locator('#lab-stop').click()
         self.assertEqual(self.page.locator('#assistant').get_attribute('data-state'),'idle')
@@ -109,7 +113,7 @@ class WebsiteTests(unittest.TestCase):
     def test_network_premium_layout(self):
         paths=['index.html']+[str(p.relative_to(ROOT)) for p in sorted((ROOT/'network').glob('*/index.html'))]+['blog/index.html']
         for path in paths:
-            self.page.set_content((ROOT/path).read_text(encoding='utf-8'))
+            self.page.goto(self.url + path)
             self.assertEqual(self.page.locator('.lab-float .lab-wa').get_attribute('href'),'https://wa.me/918602947815')
             self.assertGreaterEqual(self.page.locator('.lab-footer-links a').count(),20)
             for width in (320,375,768,1024,1440):
@@ -119,13 +123,15 @@ class WebsiteTests(unittest.TestCase):
     def test_assistant_voice_lifecycle_mock(self):
         # Exercise speech lifecycle with a deterministic browser mock; no actual microphone or speech service.
         page=self.browser.new_page()
-        page.add_init_script("""window.SpeechRecognition=class {start(){window.fakeRecognition=this;this.onstart?.()} stop(){this.onend?.()} abort(){this.onend?.()}};""")
+        page.add_init_script("""window.SpeechRecognition=class {start(){window.fakeRecognition=this;this.onstart?.()} stop(){this.onend?.()} abort(){this.onend?.()}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},speak:()=>{throw Error('No installed voice')}}});""")
         try:
             page.goto(self.url)
+            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(self.url) else r.abort())
             page.locator('#lab-assistant-launch').click()
-            page.locator('#lab-mic').click()
+            page.wait_for_function("document.querySelector('#assistant').dataset.state === 'listening'")
             self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'listening')
-            page.evaluate("window.fakeRecognition.onresult({resultIndex:0,results:[[{transcript:'search agent'}]]})")
+            page.evaluate("window.fakeRecognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'search agent'}],{isFinal:true})]})")
+            page.locator('#lab-transcript').get_by_text('Found', exact=False).wait_for()
             self.assertIn('Found',page.locator('#lab-transcript').inner_text())
             page.locator('#lab-stop').click()
             self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'idle')
@@ -136,14 +142,21 @@ class WebsiteTests(unittest.TestCase):
 
     def test_continuous_voice_waits_for_reply_mock(self):
         page=self.browser.new_page()
-        page.add_init_script("""window.recStarts=0;window.SpeechRecognition=class {start(){window.recStarts++;window.fakeRecognition=this;this.onstart?.()} stop(){this.onend?.()} abort(){this.onend?.()}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],cancel:()=>{},speak:u=>{window.fakeUtterance=u}}});window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};""")
+        page.add_init_script("""window.recStarts=0;window.SpeechRecognition=class {start(){window.recStarts++;window.fakeRecognition=this;this.onstart?.()} stop(){this.onend?.()} abort(){this.onend?.()}};Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{name:'Mock native English',lang:'en-US',voiceURI:'mock-en',localService:true,default:true}],cancel:()=>{},speak:u=>{window.fakeUtterance=u}}});window.SpeechSynthesisUtterance=class {constructor(text){this.text=text}};""")
         try:
             page.goto(self.url)
+            page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(self.url) else r.abort())
             page.locator('#lab-assistant-launch').click()
+            page.locator('.lab-advanced summary').click()
             page.locator('#lab-continuous').check()
             page.locator('#lab-speak').check()
-            page.locator('#lab-mic').click()
-            page.evaluate("window.fakeRecognition.onresult({resultIndex:0,results:[[{transcript:'search agent'}]]})")
+            self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'speaking')
+            self.assertEqual(page.evaluate('window.recStarts'),0)
+            page.evaluate('window.fakeUtterance.onend()')
+            page.wait_for_function('window.recStarts === 1')
+            page.evaluate("window.fakeRecognition.onresult({resultIndex:0,results:[Object.assign([{transcript:'search agent'}],{isFinal:true})]})")
+            page.wait_for_function("document.querySelector('#assistant').dataset.state === 'speaking'")
+            self.assertIn('Found',page.locator('#lab-transcript').inner_text())
             self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'speaking')
             page.wait_for_timeout(650)
             self.assertEqual(page.evaluate('window.recStarts'),1)
@@ -202,10 +215,47 @@ class WebsiteTests(unittest.TestCase):
                     page.locator('#save').click()
                 self.assertEqual(info.value.suggested_filename, slug + '-synthetic-report.json')
                 self.assertEqual(page.locator('a[download], a[href*="/archive/refs/"]').count(), 0)
-                self.assertEqual(page.locator('a[href="../#partnerships"]').count(), 1)
+                self.assertEqual(page.locator('a[href="../#partnerships"]').count(), 2)
+                self.assertEqual(page.locator('nav a[href="../#partnerships"]').count(), 1)
+                self.assertEqual(page.locator('a.button[href="../#partnerships"]').count(), 1)
             self.assertFalse(errors)
             self.assertFalse(external)
         finally:
             page.close()
+
+    def test_nexus_public_playground(self):
+        """Every NEXUS starter module computes a report without external calls."""
+        self.assertTrue(self.page.locator('#nexus-showcase').is_visible())
+        for target in ('products','lab','services'):
+            self.assertEqual(self.page.locator('#nexus-showcase a[href="nexus/#'+target+'"]').count(),1)
+        page=self.browser.new_page(viewport={'width':375,'height':900},accept_downloads=True)
+        errors=[]; external=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        def route(r):
+            if r.request.url.startswith(self.url): r.continue_()
+            else: external.append(r.request.url); r.abort()
+        page.route('**/*',route)
+        try:
+            page.goto(self.url+'nexus/')
+            self.assertEqual(page.locator('#cards .product').count(),15)
+            self.assertEqual(page.locator('#services article').count(),10)
+            self.assertEqual(page.locator('#module option').count(),15)
+            for value in page.locator('#module option').evaluate_all('(xs)=>xs.map(x=>x.value)'):
+                page.locator('#module').select_option(value)
+                page.locator('#run').click()
+                report=json.loads(page.locator('#output').inner_text())
+                self.assertIn('result',report,value)
+                self.assertEqual(report['scope'],'local deterministic result')
+                self.assertTrue(page.locator('#export').is_enabled())
+            with page.expect_download() as info: page.locator('#export').click()
+            self.assertTrue(info.value.suggested_filename.endswith('-result.json'))
+            page.locator('#input').fill('not JSON')
+            page.locator('#run').click()
+            self.assertTrue(page.locator('#output').inner_text().startswith('Error:'))
+            self.assertTrue(page.locator('#export').is_disabled())
+            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            self.assertFalse(errors)
+            self.assertFalse(external)
+        finally: page.close()
 
 if __name__ == '__main__': unittest.main(verbosity=2)
