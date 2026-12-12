@@ -333,4 +333,60 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse(external)
         finally: page.close()
 
+    def test_sbd_engine_node(self):
+        import subprocess
+        node = shutil.which('node')
+        self.assertIsNotNone(node, 'Node.js is required for SBD acceptance')
+        run = subprocess.run([node, '--test', str(ROOT / 'expert-hub/sales/engine.test.mjs')], capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn('# pass 18', run.stdout)
+
+    def test_sbd_browser_workflow(self):
+        page = self.browser.new_page(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
+        errors, external = [], []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        def route(r):
+            if r.request.url.startswith(self.url): r.continue_()
+            else:
+                external.append(r.request.url)
+                r.abort()
+        page.route('**/*', route)
+        try:
+            page.goto(self.url + 'expert-hub/')
+            self.assertEqual(page.locator('a[href="sales/"]').count(), 1)
+            page.locator('a[href="sales/"]').click()
+            page.locator('#roles article').first.wait_for()
+            self.assertEqual(page.locator('#roles article').count(), 5)
+            self.assertEqual(page.locator('#opps tr').count(), 3)
+            self.assertIn('$200,000.00', page.locator('#totals').inner_text())
+            self.assertIn('$46,000.00', page.locator('#totals').inner_text())
+            self.assertTrue(page.locator('#export').is_disabled())
+            page.locator('#run').click()
+            self.assertEqual(page.locator('#tasks li').count(), 6)
+            self.assertIn('approval-required', page.locator('#tasks li').last.inner_text())
+            with page.expect_download() as download:
+                page.locator('#export').click()
+            report = json.loads(Path(download.value.path()).read_text())
+            self.assertEqual(report['totals']['weighted'], 46000)
+            self.assertFalse(report['externalActions'])
+            self.assertEqual(report['runtime'], 'none')
+            value = page.locator('#opps input').first
+            value.fill('200000')
+            self.assertIn('$76,000.00', page.locator('#totals').inner_text())
+            self.assertTrue(page.locator('#export').is_disabled())
+            for bad in ('-1', ''):
+                value.fill(bad)
+                self.assertTrue(page.locator('#run').is_disabled())
+            page.locator('#reset').click()
+            self.assertIn('$46,000.00', page.locator('#totals').inner_text())
+            self.assertEqual(page.locator('#opps input[aria-label]').count(), 6)
+            self.assertEqual(page.locator('[role=status]').count(), 2)
+            for width in (320, 375, 768, 1440):
+                page.set_viewport_size({'width': width, 'height': 900})
+                self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width)
+            self.assertFalse(errors)
+            self.assertFalse(external)
+        finally:
+            page.close()
+
 if __name__ == '__main__': unittest.main(verbosity=2)
