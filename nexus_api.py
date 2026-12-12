@@ -98,6 +98,8 @@ def serve(api, port=0):
             self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff')
             self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
         def do_POST(self):
+            if any(len(self.headers.get_all(name,[]))>1 for name in ('Host','Authorization','Content-Type')):
+                return self.reply(400,{'error':'ambiguous_headers'})
             expected='127.0.0.1:'+str(self.server.server_port)
             if self.headers.get('Host')!=expected or self.headers.get('Origin') is not None:
                 return self.reply(403,{'error':'host_or_origin_denied'})
