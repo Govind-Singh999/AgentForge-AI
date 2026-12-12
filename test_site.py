@@ -240,6 +240,12 @@ class WebsiteTests(unittest.TestCase):
             self.assertEqual(page.locator('#cards .product').count(),15)
             self.assertEqual(page.locator('#services article').count(),10)
             self.assertEqual(page.locator('#module option').count(),15)
+            self.assertEqual(page.locator('#pilot-offers article').count(),3)
+            self.assertEqual(page.locator('.hero a[href="#enterprise"]').count(),1)
+            self.assertEqual(page.locator('#enterprise a[href="https://www.linkedin.com/in/govind-singh-kushwah-502038165/"]').count(),1)
+            self.assertIn('Do not send credentials',page.locator('#enterprise').inner_text())
+            self.assertEqual(page.locator('#enterprise form, #enterprise a[download], #enterprise a[href*="/archive/"]').count(),0)
+            self.assertIn("connect-src 'none'",page.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute('content'))
             for value in page.locator('#module option').evaluate_all('(xs)=>xs.map(x=>x.value)'):
                 page.locator('#module').select_option(value)
                 page.locator('#run').click()
