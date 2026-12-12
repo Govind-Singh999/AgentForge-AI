@@ -38,7 +38,9 @@ class WebsiteTests(unittest.TestCase):
     def tearDown(self): self.page.close()
     def test_tracks(self):
         self.assertEqual(self.page.locator('[data-track=core]').count(),15)
-        self.assertEqual(self.page.locator('[data-track=related]').count(),4)
+        self.assertEqual(self.page.locator('[data-track=related]').count(),5)
+        self.assertEqual(self.page.locator('[data-track=related] h3 a').count(),4)
+        self.assertEqual(self.page.locator('[data-track=related] .tag').filter(has_text='Planned open-source adaptation').count(),1)
         hrefs=self.page.locator('article h3 a').evaluate_all('(xs)=>xs.map(x=>x.href)')
         self.assertEqual(len(set(hrefs)),19)
         self.assertTrue(all(h.startswith('https://github.com/Govind-Singh999/') for h in hrefs))
@@ -76,6 +78,22 @@ class WebsiteTests(unittest.TestCase):
                 with urllib.request.urlopen(self.url + path, timeout=5) as page:
                     self.assertEqual(page.status, 200, path)
                     self.assertIn('text/html', page.headers.get('Content-Type', ''))
+    def test_service_demo_sensitive_ticket_variants(self):
+        self.page.goto(self.url + 'services/demos.html')
+        cases = (
+            ('Please reset credentials', 'HOLD'),
+            ('Leaked tokens and secrets', 'HOLD'),
+            ('Customer refunds pending', 'HOLD'),
+            ('Account deletion request', 'HOLD'),
+            ('VPN access error', 'DRAFT'),
+        )
+        for ticket, expected in cases:
+            self.page.locator('#ticket').fill(ticket)
+            self.page.locator('#route').click()
+            result = json.loads(self.page.locator('#route-out').text_content())
+            self.assertEqual(result['action'], expected, ticket)
+        self.assertFalse(self.errors)
+
     def test_no_external_assets(self):
         self.assertEqual(self.page.locator('script[src],link[rel=stylesheet],iframe,form').count(),0)
         self.assertFalse(self.errors)
