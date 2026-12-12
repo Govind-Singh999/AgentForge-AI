@@ -20,3 +20,11 @@ Base: 857118fccbfe00ce0c950d07c580f17adcbd6d17 (PR #6).
 - Benchmark records per-case completion, token F1, exact match, measured latency and supplied token counts. Incomplete models excluded; missing counts remain unknown. Routing chooses lowest observed latency among qualifying completed models; this is not a billing or general capability benchmark.
 - New runtime and test blobs matched local tested source: 31c5b5b4cae7149a2e450617887b235ed3b90501 and 663e39488cd0968a2af7e99c2a2ebd30e7a366b8.
 - Keep PR #7 draft pending branch CI, integration review and real model validation. No paid service, no cloud fallback, no private OMEGA, no public runtime exposure.
+
+
+## v0.4 — scoped persistent memory and knowledge evidence
+- Base runtime 50959c0e0fc8ca45241f41c4d1e7cb325896be77: all three workflows passed, 14/14 portfolio jobs. Website repair PR #8 remains merged and unchanged.
+- Verified 11 previous artifact SHA256 entries before changes. Local unittest: 40/40 passed (26 retained + 14 new) in 6.034s. Local pytest discovery bridge: 40/40 passed in 5.49s. New code matches tested Git blobs 04e493a70d5eb94b38302af55ca319517af3afaa and 5012a83862aaea7887274af5c8392002e499bb3e. Original root CI only ran pytest -q tests, so tests/test_nexus_runtime_suite.py now explicitly exposes all runtime tests.
+- Reuse original RAG BM25 and governance signal rules, pinned Git blobs 79e4a3ab21f579969d70fd5b2e89e7caf3d46741 and 74b56d215cad26ecc65c307d1aaa98a1d003c803; identical MIT notices retained in NEXUS_RAG_GOVERNANCE_LICENSE.txt.
+- SQLite memory now supports explicit consent, expiry, scoped deletion, tenant/owner filtering before ranking, heuristic privacy and injection rejection, citation digest checks, tamper and revision invalidation. Trusted host must establish scope; not an authentication system, comprehensive privacy control, encryption at rest, semantic truth assessment or production-grade security boundary. Synthetic tests only.
+- No Ollama executable, weights or reachable loopback endpoint in local environment. No generative model inference, paid services, cloud fallback, OMEGA publication or new public runtime exposure. Public website unchanged. New CI pending independent verification.
