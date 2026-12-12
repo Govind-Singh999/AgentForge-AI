@@ -1,0 +1,148 @@
+{
+  "checkpoint": "GAWE-C03",
+  "previousHead": "836525e32d9b450fbf65e0173bf8715b04986919",
+  "main": "3130ea27d7da76cf2827ed293f8b932feeb76774",
+  "pr": 21,
+  "lineageMethod": "Cross-fork GitHub compare against upstream HEAD and observed fork head. Common ancestor confirms shared history, not direct-parent metadata.",
+  "forks": [
+    {
+      "upstream": "paperclipai/paperclip",
+      "fork": "Govind-Singh999/paperclip",
+      "head": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
+      "commonAncestor": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
+      "ahead": 0,
+      "behind": 38,
+      "status": "behind"
+    },
+    {
+      "upstream": "paperclipai/companies",
+      "fork": "Govind-Singh999/Govind---Companies",
+      "head": "514503bf4f0ca88ebf16d5dc648e085d587f268f",
+      "commonAncestor": "514503bf4f0ca88ebf16d5dc648e085d587f268f",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "msitarzewski/agency-agents",
+      "fork": "Govind-Singh999/agency-agent",
+      "head": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+      "commonAncestor": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "obra/superpowers",
+      "fork": "Govind-Singh999/Superpowers",
+      "head": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "commonAncestor": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "openclaw/openclaw",
+      "fork": "Govind-Singh999/openclaw",
+      "head": "fd684984c7369171fd52789a3fa41a8cd376b4a9",
+      "commonAncestor": "fd684984c7369171fd52789a3fa41a8cd376b4a9",
+      "ahead": 0,
+      "behind": 29,
+      "status": "behind"
+    },
+    {
+      "upstream": "NousResearch/hermes-agent",
+      "fork": "Govind-Singh999/hermes-agent",
+      "head": "f66040252c5b74ba8e4529f36663907f4ed063fa",
+      "commonAncestor": "f66040252c5b74ba8e4529f36663907f4ed063fa",
+      "ahead": 0,
+      "behind": 5,
+      "status": "behind"
+    },
+    {
+      "upstream": "garrytan/gstack",
+      "fork": "Govind-Singh999/gstack",
+      "head": "2359c0272d64f5286d106a4e3549d64f79a9cb73",
+      "commonAncestor": "2359c0272d64f5286d106a4e3549d64f79a9cb73",
+      "ahead": 0,
+      "behind": 4,
+      "status": "behind"
+    },
+    {
+      "upstream": "deepseek-ai/deepseek-harness",
+      "fork": "Govind-Singh999/deepseek-harness",
+      "head": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+      "commonAncestor": "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "anomalyco/opencode",
+      "fork": "Govind-Singh999/opencode",
+      "head": "ad91cbe50770a0aea3f6aa30b9833541f0c968b3",
+      "commonAncestor": "ad91cbe50770a0aea3f6aa30b9833541f0c968b3",
+      "ahead": 0,
+      "behind": 3,
+      "status": "behind"
+    },
+    {
+      "upstream": "Significant-Gravitas/AutoGPT",
+      "fork": "Govind-Singh999/AutoGPT",
+      "head": "985cf6eeb973637f7b77c41e94830c247014b891",
+      "commonAncestor": "985cf6eeb973637f7b77c41e94830c247014b891",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "langchain-ai/langchain",
+      "fork": "Govind-Singh999/langchain",
+      "head": "628c4a870e6ce51826bd784930ba6d3ec50542c2",
+      "commonAncestor": "628c4a870e6ce51826bd784930ba6d3ec50542c2",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "langflow-ai/langflow",
+      "fork": "Govind-Singh999/langflow",
+      "head": "cd11f71272941a78ba40f7139026988d90a47eaf",
+      "commonAncestor": "cd11f71272941a78ba40f7139026988d90a47eaf",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    },
+    {
+      "upstream": "langgenius/dify",
+      "fork": "Govind-Singh999/dify",
+      "head": "63e7038b56ef172c07da2e330c467ed06bf4b38d",
+      "commonAncestor": "63e7038b56ef172c07da2e330c467ed06bf4b38d",
+      "ahead": 0,
+      "behind": 0,
+      "status": "identical"
+    }
+  ],
+  "paperclip": {
+    "forkPin": "0a12c492d5fa00e160f1e1fcbaa04aa2791858b2",
+    "upstreamObserved": "c570aae76e47cbd8db5f2c5b7d1bad5aa9f62898",
+    "licenseBlob": "a63594a5150d0ae00c3ddc36b61fa8f708c3ca8c",
+    "packageBlob": "354278a30c4bf638564d6692a4b1f17ab85c7848",
+    "lockBlob": "ba4846c21bd2b4ca8935a9946e7b23624a46a8bc",
+    "node": ">=24.11.0",
+    "pnpm": "9.15.4",
+    "lockfileVersion": "9.0",
+    "dependencyClearance": "pending",
+    "runtimeImport": "not executed"
+  },
+  "checks": {
+    "reconciliationAssertions": 10,
+    "verifiedSharedHistories": 13,
+    "priorPr21CI": "3/3 passed on old head",
+    "mainPostMergeCI": "3/3 passed",
+    "newHeadCI": "pending",
+    "liveBrowser": "not verified"
+  },
+  "constraints": "No public subscription pricing. Preserve group numbering and attribution; do not sync forks without review or claim deployed products.",
+  "next": "Verify current PR head CI, browser acceptance, pinned dependency and skill review, isolated Paperclip import and acceptance."
+}
