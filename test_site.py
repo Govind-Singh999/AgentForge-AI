@@ -68,7 +68,14 @@ class WebsiteTests(unittest.TestCase):
     def test_sitemap(self):
         with urllib.request.urlopen(self.url+'sitemap.xml', timeout=5) as response:
             self.assertEqual(response.status,200)
-            self.assertEqual(ET.fromstring(response.read()).find('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text,EXPECTED)
+            locations = [loc.text for loc in ET.fromstring(response.read()).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+            self.assertEqual(locations[0], EXPECTED)
+            self.assertEqual(len(locations), len(set(locations)))
+            for path in ('services/', 'services/pilot.html', 'services/demos.html'):
+                self.assertIn(EXPECTED + path, locations)
+                with urllib.request.urlopen(self.url + path, timeout=5) as page:
+                    self.assertEqual(page.status, 200, path)
+                    self.assertIn('text/html', page.headers.get('Content-Type', ''))
     def test_no_external_assets(self):
         self.assertEqual(self.page.locator('script[src],link[rel=stylesheet],iframe,form').count(),0)
         self.assertFalse(self.errors)
