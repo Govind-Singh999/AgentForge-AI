@@ -155,4 +155,48 @@ class WebsiteTests(unittest.TestCase):
             self.assertEqual(page.locator('#assistant').get_attribute('data-state'),'idle')
         finally: page.close()
 
+    def test_product_suite_browser(self):
+        """Exercise published product pages using local Chromium; block external traffic."""
+        page = self.browser.new_page(viewport={'width': 375, 'height': 900}, accept_downloads=True)
+        errors = []
+        external = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        def route(r):
+            if r.request.url.startswith(self.url):
+                r.continue_()
+            else:
+                external.append(r.request.url)
+                r.abort()
+        page.route('**/*', route)
+        try:
+            page.goto(self.url + 'products/')
+            self.assertEqual(page.locator('.product-card').count(), 7)
+            for slug, expected in (
+                ('agenteval', 'new_tool_policy_violations'),
+                ('agentforge', 'approval_required'),
+                ('talentai', 'not_evidenced'),
+                ('govprocure', 'added_lines'),
+                ('trustai', '[REDACTED:api_key]'),
+                ('knowledgeai', 'evidence_found'),
+                ('finops', '4.625000'),
+            ):
+                page.goto(self.url + 'products/' + slug + '/')
+                self.assertIn(expected, page.locator('#result').inner_text(), slug)
+                self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug)
+                page.locator('#input').fill('{invalid')
+                page.locator('#run').click()
+                self.assertEqual(page.locator('#status').inner_text(), 'Input rejected')
+                self.assertTrue(page.locator('#save').is_disabled())
+                page.locator('#reset').click()
+                self.assertIn(expected, page.locator('#result').inner_text(), slug)
+                self.assertTrue(page.locator('#save').is_enabled())
+                with page.expect_download() as info:
+                    page.locator('#save').click()
+                self.assertEqual(info.value.suggested_filename, slug + '-synthetic-report.json')
+                self.assertEqual(page.locator('a[download]').count(), 1)
+            self.assertFalse(errors)
+            self.assertFalse(external)
+        finally:
+            page.close()
+
 if __name__ == '__main__': unittest.main(verbosity=2)
