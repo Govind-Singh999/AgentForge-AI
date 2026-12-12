@@ -76,6 +76,22 @@ class WebsiteTests(unittest.TestCase):
                 with urllib.request.urlopen(self.url + path, timeout=5) as page:
                     self.assertEqual(page.status, 200, path)
                     self.assertIn('text/html', page.headers.get('Content-Type', ''))
+    def test_service_demo_sensitive_ticket_variants(self):
+        self.page.goto(self.url + 'services/demos.html')
+        cases = (
+            ('Please reset credentials', 'HOLD'),
+            ('Leaked tokens and secrets', 'HOLD'),
+            ('Customer refunds pending', 'HOLD'),
+            ('Account deletion request', 'HOLD'),
+            ('VPN access error', 'DRAFT'),
+        )
+        for ticket, expected in cases:
+            self.page.locator('#ticket').fill(ticket)
+            self.page.locator('#route').click()
+            result = json.loads(self.page.locator('#route-out').text_content())
+            self.assertEqual(result['action'], expected, ticket)
+        self.assertFalse(self.errors)
+
     def test_no_external_assets(self):
         self.assertEqual(self.page.locator('script[src],link[rel=stylesheet],iframe,form').count(),0)
         self.assertFalse(self.errors)
