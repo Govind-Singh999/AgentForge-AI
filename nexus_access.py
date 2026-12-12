@@ -28,7 +28,7 @@ class Access:
         return hashlib.sha256(token.encode('ascii')).hexdigest()
     def resolve(self,token,write=False):
         row=self.db.execute('SELECT tenant,owner,role FROM capabilities WHERE digest=? AND expires>?',(self._digest(token),self._now())).fetchone()
-        if not row or (write and row[2]!='writer'):raise PermissionError('Access denied')
+        if not row or row[2] not in ('reader','writer') or (write and row[2]!='writer'):raise PermissionError('Access denied')
         return Scope(row[0],row[1])
     def revoke(self,token):
         with self.db:return self.db.execute('DELETE FROM capabilities WHERE digest=?',(self._digest(token),)).rowcount==1
