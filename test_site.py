@@ -38,7 +38,9 @@ class WebsiteTests(unittest.TestCase):
     def tearDown(self): self.page.close()
     def test_tracks(self):
         self.assertEqual(self.page.locator('[data-track=core]').count(),15)
-        self.assertEqual(self.page.locator('[data-track=related]').count(),4)
+        self.assertEqual(self.page.locator('[data-track=related]').count(),5)
+        self.assertEqual(self.page.locator('[data-track=related] h3 a').count(),4)
+        self.assertEqual(self.page.locator('[data-track=related] .tag').filter(has_text='Planned open-source adaptation').count(),1)
         hrefs=self.page.locator('article h3 a').evaluate_all('(xs)=>xs.map(x=>x.href)')
         self.assertEqual(len(set(hrefs)),19)
         self.assertTrue(all(h.startswith('https://github.com/Govind-Singh999/') for h in hrefs))
