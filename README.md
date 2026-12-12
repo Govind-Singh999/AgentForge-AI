@@ -2,7 +2,7 @@
 
 **GOVIND AI LABS — Govind Singh Kushwah**
 
-[Explore all 15 public project tracks](PORTFOLIO.md) · [Maintainer profile](PROFILE.md)
+[Explore all 15 public project tracks](PORTFOLIO.md) · [Maintainer profile](PROFILE.md) · [Verified engineering evidence](ENGINEERING_EVIDENCE.md)
 
 A dependency-aware agent workflow prototype with bounded retries, audit trails and human approval gates.
 
