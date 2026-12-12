@@ -1,0 +1,52 @@
+{
+  "schema": "govind-sbd-plan/v1",
+  "kind": "reference-only-not-paperclip-import",
+  "pins": {
+    "agency": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+    "paperclip": "89c6e38ad182962d6deb99f58580b822131316f2",
+    "company": "514503bf4f0ca88ebf16d5dc648e085d587f268f"
+  },
+  "roles": [
+    {
+      "id": "SBD-001",
+      "name": "VP Sales",
+      "reportsTo": "human-founder",
+      "source": null,
+      "mission": "Prioritize qualified opportunities and approve internal task handoffs; escalate all external actions."
+    },
+    {
+      "id": "SBD-002",
+      "name": "Account Strategist",
+      "reportsTo": "SBD-001",
+      "source": "sales/sales-account-strategist.md",
+      "mission": "Map account needs and stakeholder roles; distinguish evidence from assumptions."
+    },
+    {
+      "id": "SBD-003",
+      "name": "Pipeline Analyst",
+      "reportsTo": "SBD-001",
+      "source": "sales/sales-pipeline-analyst.md",
+      "mission": "Calculate probability-weighted pipeline and flag risk."
+    },
+    {
+      "id": "SBD-004",
+      "name": "Sales Coach",
+      "reportsTo": "SBD-001",
+      "source": "sales/sales-coach.md",
+      "mission": "Prepare discovery questions and review unsent sales drafts."
+    },
+    {
+      "id": "SBD-005",
+      "name": "Sales Engineer",
+      "reportsTo": "SBD-001",
+      "source": "sales/sales-engineer.md",
+      "mission": "Scope technical proof of concept and document limitations."
+    }
+  ],
+  "policy": {
+    "sharedMonthlyCeilingINR": 3500,
+    "additionalAuthorizedSpendINR": 0,
+    "externalActions": false,
+    "approvalRequired": true
+  }
+}
