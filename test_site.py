@@ -75,14 +75,38 @@ class WebsiteTests(unittest.TestCase):
 
 
     def test_global_catalog_and_theme(self):
-        self.assertEqual(self.page.locator('#lab-results .lab-result').count(), 166)
+        # Preserve the 166-repository baseline and separately check the 65 new entries.
+        results = self.page.locator('#lab-results .lab-result')
+        total = 166 + 15 + 50
+        self.assertEqual(results.count(), total)
+        hrefs = results.locator('a').evaluate_all('(xs)=>xs.map(x=>x.getAttribute("href"))')
+        names = results.locator('a').evaluate_all('(xs)=>xs.map(x=>x.textContent.trim().toLowerCase())')
+        self.assertEqual(len(set(hrefs)), total)
+        self.assertEqual(len(set(names)), total)
+        self.assertEqual(sum(h.startswith('https://github.com/Govind-Singh999/') for h in hrefs), 166)
+        self.assertEqual(sum(h.startswith('nexus/?module=') for h in hrefs), 15)
+        self.assertEqual(sum(h.startswith('workforce/roles/') for h in hrefs), 50)
         self.page.locator('#lab-query').fill('agent')
-        n = self.page.locator('#lab-results .lab-result').count()
-        self.assertGreater(n, 0); self.assertLess(n, 166)
+        n = results.count()
+        self.assertGreater(n, 0); self.assertLess(n, total)
         self.page.locator('#lab-category').select_option('agentic-ai')
-        self.assertGreater(self.page.locator('#lab-results .lab-result').count(), 0)
+        self.assertGreater(results.count(), 0)
         self.page.locator('#lab-reset').click()
-        self.assertEqual(self.page.locator('#lab-results .lab-result').count(), 166)
+        for category, expected, prefix in (
+            ('nexus-products', 15, 'nexus/?module='),
+            ('workforce-roles', 50, 'workforce/roles/'),
+        ):
+            self.page.locator('#lab-category').select_option(category)
+            self.assertEqual(results.count(), expected)
+            links = results.locator('a').evaluate_all('(xs)=>xs.map(x=>x.getAttribute("href"))')
+            self.assertTrue(all(h.startswith(prefix) for h in links))
+            if category == 'workforce-roles':
+                for link in links:
+                    self.assertRegex(link, r'^workforce/roles/[a-z0-9-]+/$')
+                    with urllib.request.urlopen(self.url + link, timeout=5) as response:
+                        self.assertEqual(response.status, 200, link)
+            self.page.locator('#lab-reset').click()
+            self.assertEqual(results.count(), total)
         self.page.locator('[data-lab-theme-toggle]').click()
         self.assertEqual(self.page.locator('html').get_attribute('data-lab-theme'),'dark')
         self.page.locator('[data-lab-theme-toggle]').click()
@@ -246,6 +270,24 @@ class WebsiteTests(unittest.TestCase):
             self.assertIn('Do not send credentials',page.locator('#enterprise').inner_text())
             self.assertEqual(page.locator('#enterprise form, #enterprise a[download], #enterprise a[href*="/archive/"]').count(),0)
             self.assertIn("connect-src 'none'",page.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute('content'))
+            # Exercise the actual catalogue links, not a separately authored list.
+            links = self.page.locator('#lab-results .lab-result a[href^="nexus/?module="]').evaluate_all(
+                '(xs)=>xs.map(x=>({href:x.getAttribute("href"),name:x.textContent}))')
+            self.assertEqual(len(links),15)
+            from urllib.parse import urlsplit, parse_qs
+            advertised = set()
+            for item in links:
+                parts = urlsplit(item['href'])
+                value = parse_qs(parts.query)['module'][0]
+                self.assertEqual(parts.path,'nexus/')
+                self.assertEqual(parts.fragment,'lab')
+                page.goto(self.url + item['href'])
+                self.assertEqual(page.locator('#module').input_value(),value)
+                self.assertEqual(page.locator('#module option:checked').inner_text(),item['name'])
+                advertised.add(value)
+            self.assertEqual(advertised,set(page.locator('#module option').evaluate_all('(xs)=>xs.map(x=>x.value)')))
+            page.goto(self.url+'nexus/?module=not-a-module#lab')
+            self.assertEqual(page.locator('#module').input_value(),'eval')
             for value in page.locator('#module option').evaluate_all('(xs)=>xs.map(x=>x.value)'):
                 page.locator('#module').select_option(value)
                 page.locator('#run').click()
@@ -256,6 +298,8 @@ class WebsiteTests(unittest.TestCase):
             with page.expect_download() as info: page.locator('#export').click()
             self.assertTrue(info.value.suggested_filename.endswith('-result.json'))
             page.locator('#input').fill('not JSON')
+            self.assertTrue(page.locator('#export').is_disabled())
+            self.assertIn('Input changed',page.locator('#output').inner_text())
             page.locator('#run').click()
             self.assertTrue(page.locator('#output').inner_text().startswith('Error:'))
             self.assertTrue(page.locator('#export').is_disabled())
