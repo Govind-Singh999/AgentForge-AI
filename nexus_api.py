@@ -112,7 +112,13 @@ def serve(api, port=0):
                 raw=self.rfile.read(length)
                 if len(raw)!=length:raise ValueError('Incomplete body')
                 def reject_constant(value):raise ValueError('Nonfinite JSON')
-                data=json.loads(raw,parse_constant=reject_constant)
+                def unique_pairs(pairs):
+                    obj={}
+                    for key,value in pairs:
+                        if key in obj:raise ValueError('Duplicate JSON key')
+                        obj[key]=value
+                    return obj
+                data=json.loads(raw,parse_constant=reject_constant,object_pairs_hook=unique_pairs)
                 if not self.path.startswith('/v1/'):raise KeyError('Unknown route')
                 result=api.call(auth[7:],self.path[4:],data)
                 self.reply(200,{'result':result})
