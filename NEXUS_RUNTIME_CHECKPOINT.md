@@ -31,3 +31,12 @@ Base: 857118fccbfe00ce0c950d07c580f17adcbd6d17 (PR #6).
 
 ### CI discovery correction
 Prior root CI already discovered the original 18 NEXUS tests in tests/test_nexus_runtime.py (base main 32 tests; v0.3 PR root 50 tests). The first bridge duplicated those 18; root CI 90 passes included duplicates. Corrected bridge imports only the 8 evaluation and 14 memory tests, without removing any original tests. Local repository-layout pytest: exactly 40 NEXUS tests, all passed in 5.92 seconds. Expected full root CI 72 unique tests, pending verification. Corrected bridge Git blob bc74bcc26fd4d0e80d90d0877a76a06f61ed77d0. Latest public homepage checked via browser context: NEXUS section, all three navigation links and restored theme still present. No website source modified by this PR.
+
+
+## v0.5 — FinOps, VoiceBench and local capability access
+- v0.4 PR #7 merged at ead276a6737a32ae14de8b2012110ab5aa915a10 after CI 48908011644: 72 unique root tests, 12 subtests, 14 jobs, 15 website tests. All three post-merge workflows passed (48908480648, 48908480642, 48908480668). Website not modified in v0.5.
+- Local pytest -q tests: 61/61 passed in 6.34 seconds (40 retained + 21 new). Input artifact manifest 16 entries verified. New source blobs match local tests: nexus_finops a7408054308c280cc01abfa51b71344f99e69b17; nexus_voicebench 67cf74f8c7f2105fc12a699b1f21d5f5cf11f9b4; nexus_access a9fe5d50d2836080665e935374ee9761288efc19; tests 7e79a7dddb1a5f2a273e0e7b29c90cca8c34a2c5.
+- FinOps reuses usage_budget.py original blob a840fa3aee20744cb359ef46f71ad16b8717e37f and MIT license. Estimates supplied rates and records; missing telemetry unknown, retries included, no live billing or budget enforcement.
+- Actual eSpeak synthetic WAV measured: 22050 Hz, mono, 90098 frames, duration 4.086077 seconds, peak -3.195 dBFS, RMS -20.016 dBFS, clipping 0.0. Signal measurements only; no ASR or human quality inference.
+- Capability access derives tenant/owner from random token digest, denies reader writes, expired/revoked and cross-tenant operations. Trusted local administrator, filesystem and host required; not SSO, encryption at rest, concurrent revocation guarantees or public server authorization.
+- Ollama absent; unchanged blocker, no repeated endpoint retries or real generative inference. No paid service, private OMEGA, or public runtime exposure. New CI required before merge.
