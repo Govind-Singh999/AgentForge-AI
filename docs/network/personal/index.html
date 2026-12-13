@@ -3,7 +3,8 @@
 (() => {
   "use strict";
   const oidc = window.GovindOrcidOIDC;
-  const key = "govind-ai-labs.orcid.v2";
+  // Public sessionStorage slot name; not a credential.
+  const storageSlot = "govind-ai-labs.orcid.v2";
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const callback = ["code","error","state","id_token","access_token"].some(k=>query.has(k)||fragment.has(k));
@@ -12,8 +13,8 @@
     // Clear all response parameters before analytics or any subsequent scripts run.
     history.replaceState(null, "", location.pathname);
     try {
-      const pending = JSON.parse(sessionStorage.getItem(key) || "null");
-      sessionStorage.removeItem(key);
+      const pending = JSON.parse(sessionStorage.getItem(storageSlot) || "null");
+      sessionStorage.removeItem(storageSlot);
       if (!oidc || !pending || !/^[a-f0-9]{64}$/.test(pending.state) ||
           !/^[a-f0-9]{64}$/.test(pending.nonce) ||
           !Number.isSafeInteger(pending.created) || Date.now()-pending.created > 15*60*1000 ||
@@ -47,7 +48,7 @@
     function start(mode) {
       try {
         const state = oidc.random(crypto), nonce = oidc.random(crypto);
-        sessionStorage.setItem(key, JSON.stringify({state,nonce,mode,created:Date.now()}));
+        sessionStorage.setItem(storageSlot, JSON.stringify({state,nonce,mode,created:Date.now()}));
         location.assign(oidc.requestURL(mode,state,nonce));
       } catch (_) {status.textContent = "Cannot initiate secure ORCID sign-in in this browser.";}
     }
