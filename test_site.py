@@ -46,8 +46,9 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue(all(h.startswith('https://github.com/Govind-Singh999/') for h in hrefs))
     def test_metadata(self):
         self.assertEqual(self.page.locator('h1').count(),1)
-        self.assertIn('Govind Singh Kushwah', self.page.title())
-        self.assertTrue(self.page.locator('meta[name=description]').get_attribute('content'))
+        self.assertIn('GOVIND AI LABS', self.page.title())
+        self.assertIn('Independent Open-Source Research Initiative', self.page.title())
+        self.assertIn('Govind Singh Kushwah', self.page.locator('meta[name=description]').get_attribute('content'))
         self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'),EXPECTED)
         self.assertEqual(self.page.locator('meta[property="og:url"]').get_attribute('content'),EXPECTED)
     def test_structured_data(self):
