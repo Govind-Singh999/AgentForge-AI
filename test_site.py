@@ -382,4 +382,23 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse(external)
         finally: page.close()
 
+    def test_research_center_divisions(self):
+        """Check the actual linked research pages, metadata and mobile layout."""
+        hub = 'network/research-center/'
+        slugs = ["publications","technical-advances","open-source","experimental-systems","benchmarks","collaboration","research-workforce","frontier-roadmap"]
+        self.page.goto(self.url + hub)
+        for slug in slugs:
+            self.assertEqual(self.page.locator('#research-divisions a[href="' + slug + '/"]').count(), 1)
+        for slug in slugs:
+            url = self.url + hub + slug + '/'
+            response = self.page.goto(url)
+            self.assertEqual(response.status, 200, slug)
+            self.assertEqual(self.page.locator('h1').count(), 1)
+            self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + hub + slug + '/')
+            data = json.loads(self.page.locator('script[type="application/ld+json"]').text_content())
+            self.assertEqual(data['url'], EXPECTED + hub + slug + '/')
+            self.page.set_viewport_size({'width':320,'height':800})
+            self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug)
+        self.assertFalse(self.errors)
+
 if __name__ == '__main__': unittest.main(verbosity=2)
