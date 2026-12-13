@@ -36,6 +36,20 @@ class WebsiteTests(unittest.TestCase):
         self.page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(self.url) else r.abort())
         self.page.goto(self.url)
     def tearDown(self): self.page.close()
+    def test_p0_citation_integrity(self):
+        self.page.goto(self.url + 'network/research-center/benchmarks/')
+        self.page.locator('#citation-run').click()
+        result=json.loads(self.page.locator('#citation-result').inner_text())
+        self.assertEqual((result['total'], result['strictMatches'],result['baselineMatches']),(17,17,6))
+        self.assertEqual(result['scope'],'authored synthetic citation integrity fixtures')
+        self.assertEqual(len(result['rows']),17)
+        rows={r['id']:r for r in result['rows']}
+        self.assertEqual(len(rows),17)
+        self.assertEqual({k:rows[k]['strict'] for k in ('utf16-valid','codepoint-offset','duplicate-version','alternate-version','unavailable-version')},{'utf16-valid':'MATCH','codepoint-offset':'HOLD','duplicate-version':'HOLD','alternate-version':'MATCH','unavailable-version':'HOLD'})
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
+
     def test_tracks(self):
         self.assertEqual(self.page.locator('[data-track=core]').count(),15)
         self.assertEqual(self.page.locator('[data-track=related]').count(),5)
