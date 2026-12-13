@@ -32,3 +32,47 @@ jobs:
           ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
           ORCID_VERIFICATION_REQUEST: ${{ secrets.ORCID_VERIFICATION_REQUEST }}
         run: node scripts/orcid/verify-owner.cjs
+  redacted-scan-diagnostics:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned scanner
+        run: GOBIN="$RUNNER_TEMP/bin" go install github.com/zricethezav/gitleaks/v8@v8.24.2
+      - name: Report only redacted finding metadata
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          failed=0
+          for mode in git dir; do
+            report="$RUNNER_TEMP/orcid-diagnostic-$mode.json"
+            rc=0
+            if [ "$mode" = git ]; then
+              "$RUNNER_TEMP/bin/gitleaks" git --log-opts="--all" --redact=100 --no-banner --exit-code 3 --report-format json --report-path "$report" . >/dev/null 2>&1 || rc=$?
+            else
+              "$RUNNER_TEMP/bin/gitleaks" dir --redact=100 --no-banner --exit-code 3 --report-format json --report-path "$report" . >/dev/null 2>&1 || rc=$?
+            fi
+            if [ "$rc" = 0 ]; then
+              echo "$mode: no findings"
+            elif [ "$rc" = 3 ]; then
+              python3 - "$report" "$mode" <<'PY'
+          import json, sys, pathlib
+          entries = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          print("Scan mode:", sys.argv[2], "count:", len(entries))
+          for item in entries[:100]:
+              meta = {key: item.get(key) for key in ("RuleID", "File", "StartLine", "EndLine", "Commit")}
+              print("Finding metadata:", json.dumps(meta, ensure_ascii=True))
+          PY
+              failed=1
+            else
+              echo "$mode scanner execution error: $rc"
+              failed=1
+            fi
+            rm -f "$report"
+          done
+          exit "$failed"
