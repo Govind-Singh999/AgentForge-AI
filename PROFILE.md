@@ -1,26 +1,42 @@
-# Govind Singh Kushwah | GOVIND AI LABS
+# Govind Singh Kushwah
 
-Business development and professional services leader exploring AI-assisted engineering, responsible AI, and practical automation for IT staffing and enterprise workflows.
+**Business Development & Professional Services Leader | Enterprise AI Strategy | Independent Applied AI Research**
 
-## What I build
+[Professional CV](CV.md) · [Personal website](https://govind-singh999.github.io/AgentForge-AI/network/personal/) · [LinkedIn](https://www.linkedin.com/in/govind-singh-kushwah-502038165/) · [GOVIND AI LABS](https://github.com/GOVIND-AI-LAB)
 
-- Recruitment automation: explainable skill evidence, Boolean talent sourcing and human-reviewed workflows.
-- Local-first AI engineering: workflow orchestration, document intelligence, retrieval, browser extraction and voice processing prototypes.
-- Business applications: public job and procurement evidence, sales pipeline management, and data quality tools.
-- Responsible AI: rule-based privacy protection, policy evaluation, adversarial tests and conceptual governance research.
+## About me
 
-## Explore my work
+Based in Indore, India, I bring 20+ years of overall industry experience in technology services, US IT staffing, client partnerships and delivery. My independent research initiative, GOVIND AI LABS, explores practical enterprise AI, agentic workflows, intelligent automation and responsible AI engineering.
 
-- [Full project directory](https://github.com/Govind-Singh999/AgentForge-AI/blob/main/PORTFOLIO.md)
-- [AgentForge AI](https://github.com/Govind-Singh999/AgentForge-AI)
-- [AI Recruitment Agent](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent)
-- [Enterprise RAG Engine](https://github.com/Govind-Singh999/Enterprise-RAG-Engine)
-- [AI Governance Lab](https://github.com/Govind-Singh999/AI-Governance-Lab)
-- [GIF-10 governance research proposal](https://github.com/Govind-Singh999/GIF-10-AI-Governance-Framework)
+My focus is connecting real business needs with inspectable, reproducible AI-assisted engineering, with human oversight, security and transparent evidence.
 
-My public work prioritizes readable source code, synthetic examples, reproducible evaluation, license notices and honest limitations. The repositories contain AI-assisted prototypes and research proposals, not certified production systems. Feedback and responsible open-source collaboration are welcome.
+## Research and development interests
 
-[GitHub portfolio](https://github.com/Govind-Singh999?tab=repositories)
+- Agentic AI, multi-agent workflow design, MCP and orchestration.
+- Enterprise AI adoption, retrieval-augmented generation and document intelligence.
+- Recruitment intelligence, procurement research and business process automation.
+- AI governance, safety evaluation, privacy and reproducibility.
+
+## Selected projects
+
+| Project | Focus |
+| --- | --- |
+| [AgentForge-AI](https://github.com/Govind-Singh999/AgentForge-AI) | Durable workflows and human approval |
+| [AI Governance Lab](https://github.com/Govind-Singh999/AI-Governance-Lab) | Responsible AI and policy evaluation |
+| [Enterprise RAG Engine](https://github.com/Govind-Singh999/Enterprise-RAG-Engine) | Retrieval and citation evidence |
+| [AI Recruitment Agent](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent) | Human-reviewed recruitment intelligence |
+| [MCP Schema Inspector](https://github.com/Govind-Singh999/mcp-schema-inspector) | Tool contract inspection |
+| [Agent Evaluation Bench](https://github.com/Govind-Singh999/agent-eval-bench) | Agent behavior evaluation |
+| [GIF-10 governance research proposal](https://github.com/Govind-Singh999/GIF-10-AI-Governance-Framework) | Conceptual governance research |
+
+[Full project directory](PORTFOLIO.md) · [All repositories](https://github.com/Govind-Singh999?tab=repositories) · [Research website](https://govind-singh999.github.io/AgentForge-AI/)
+
+## Professional learning and collaboration
+
+[OpenAI Academy credential wallet](https://oaiacademy.credential.net/profile/govindsingh816507/wallet)
+
+I welcome constructive feedback, responsible open-source collaboration and discussions about enterprise AI adoption. Public work includes AI-assisted prototypes, research proposals, utilities and forks. Each project's documentation and license establish its scope, attribution and limitations; these are not blanket claims of production readiness or peer-reviewed research.
 
 ---
-This file is a profile introduction hosted in AgentForge-AI; it is not yet the account-level GitHub profile README.
+
+This personal profile is hosted in AgentForge-AI. It is not the account-level GitHub profile README. The research initiative is independent of employer operations.
