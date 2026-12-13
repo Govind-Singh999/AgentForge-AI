@@ -413,4 +413,16 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         self.assertFalse(self.errors)
 
+    def test_priority_research_order(self):
+        self.assertEqual(self.page.locator('main > section').first.get_attribute('id'), 'strategic-research-priority')
+        path = 'network/research-center/automated-ai-researcher/'
+        self.assertEqual(self.page.locator('nav a[href="' + path + '"]').count(), 1)
+        self.page.goto(self.url + 'network/research-center/')
+        self.assertEqual(self.page.locator('main > section').first.get_attribute('id'), 'strategic-research-priority')
+        response = self.page.goto(self.url + path)
+        self.assertEqual(response.status, 200)
+        self.assertEqual(self.page.locator('h1').count(), 1)
+        self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + path)
+        self.assertFalse(self.errors)
+
 if __name__ == '__main__': unittest.main(verbosity=2)
