@@ -1,11 +1,25 @@
 name: ORCID owner verification
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/orcid/**'
+      - '.github/workflows/orcid-owner-verification.yml'
+      - 'docs/network/personal/index.html'
 permissions:
   contents: read
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts/orcid -p 'test_*.py'
   verify:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
