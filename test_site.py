@@ -159,6 +159,55 @@ class WebsiteTests(unittest.TestCase):
         self.page.locator('#lab-close').click()
         self.assertFalse(self.page.locator('#assistant').is_visible())
         self.assertFalse(self.errors)
+    def test_tour_portrait_and_recordings(self):
+        self.page.set_viewport_size({'width':390,'height':844})
+        self.page.evaluate("""() => {
+          window.recordings = []
+          window.Audio = class extends Audio {
+            constructor() { super(); recordings.push(this) }
+          }
+        }""")
+        self.page.locator('#start-tour').click()
+        self.page.locator('#guide-size canvas').wait_for()
+        self.page.wait_for_selector('#lab-tour[data-speaking]')
+        self.page.wait_for_function('recordings[0]?.currentTime > .2')
+        self.page.locator('#guide-size').click()
+        self.assertEqual(self.page.locator('#guide-size').get_attribute('aria-pressed'),'true')
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.page.locator('#tour-play').click()
+        self.assertTrue(self.page.evaluate('recordings[0].paused'))
+        self.assertIsNone(self.page.locator('#lab-tour').get_attribute('data-speaking'))
+        self.page.locator('#tour-play').click()
+        self.page.locator('#tour-next').click()
+        self.page.wait_for_function('recordings.at(-1).currentTime > .1')
+        self.assertTrue(self.page.evaluate('recordings.slice(0,-1).every(c=>c.paused)'))
+        self.page.locator('#tour-close').click()
+        self.assertTrue(self.page.evaluate('recordings.every(c=>c.paused)'))
+        self.assertFalse(self.errors)
+
+    def test_tour_speech_timing(self):
+        self.page.goto(self.url)
+        result=self.page.evaluate("""async () => {
+          const {recordedMotion,nativeMotion}=await import('./assets/guide/speech.js')
+          const {tracks}=await import('./assets/guide/cues.js')
+          const {tours}=await import('./assets/tour-copy.js')
+          const player={currentTime:0,readyState:4,paused:false,ended:false}
+          const recorded=recordedMotion('R12M6A6R12',player)
+          const silent=recorded.read()[4]===0
+          player.currentTime=.35
+          const sealed=recorded.read()[1]>.95
+          player.currentTime=.48
+          const open=recorded.read()[0]>12
+          player.paused=true
+          const paused=recorded.read()[4]===0
+          const native=nativeMotion({text:'बोलो आप',rate:1},0)
+          native.boundary(5,500)
+          return [tours.en.lines.every((line,i)=>tracks[i][0]===line),
+            silent,sealed,open,paused,native.read(520)[0]>12]
+        }""")
+        self.assertEqual(result,[True]*6)
+        self.assertFalse(self.errors)
+
     def test_network_premium_layout(self):
         paths=['index.html']+[str(p.relative_to(ROOT)) for p in sorted((ROOT/'network').glob('*/index.html'))]+['blog/index.html']
         for path in paths:
@@ -332,5 +381,86 @@ class WebsiteTests(unittest.TestCase):
             self.assertFalse(errors)
             self.assertFalse(external)
         finally: page.close()
+
+    def test_research_center_divisions(self):
+        """Check the actual linked research pages, metadata and mobile layout."""
+        hub = 'network/research-center/'
+        slugs = ["publications","technical-advances","open-source","experimental-systems","benchmarks","collaboration","research-workforce","frontier-roadmap"]
+        self.page.goto(self.url + hub)
+        for slug in slugs:
+            self.assertEqual(self.page.locator('#research-divisions a[href="' + slug + '/"]').count(), 1)
+        for slug in slugs:
+            url = self.url + hub + slug + '/'
+            response = self.page.goto(url)
+            self.assertEqual(response.status, 200, slug)
+            self.assertEqual(self.page.locator('h1').count(), 1)
+            self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + hub + slug + '/')
+            data = json.loads(self.page.locator('script[type="application/ld+json"]').text_content())
+            self.assertEqual(data['url'], EXPECTED + hub + slug + '/')
+            self.page.set_viewport_size({'width':320,'height':800})
+            self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug)
+        self.assertFalse(self.errors)
+
+    def test_global_ai_research_mission(self):
+        path = 'network/research-center/global-ai-missions/'
+        self.assertEqual(self.page.locator('nav a[href="' + path + '"]').count(), 1)
+        response = self.page.goto(self.url + path)
+        self.assertEqual(response.status, 200)
+        self.assertEqual(self.page.locator('h1').count(), 1)
+        self.assertEqual(self.page.locator('a[rel="noopener noreferrer"]').count(), 16)
+        self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + path)
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
+
+    def test_priority_research_order(self):
+        self.assertEqual(self.page.locator('main > section').first.get_attribute('id'), 'strategic-research-priority')
+        path = 'network/research-center/automated-ai-researcher/'
+        self.assertEqual(self.page.locator('nav a[href="' + path + '"]').count(), 1)
+        self.page.goto(self.url + 'network/research-center/')
+        self.assertEqual(self.page.locator('main > section').first.get_attribute('id'), 'strategic-research-priority')
+        response = self.page.goto(self.url + path)
+        self.assertEqual(response.status, 200)
+        self.assertEqual(self.page.locator('h1').count(), 1)
+        self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + path)
+        self.assertFalse(self.errors)
+
+
+    def test_gawe_ecosystem_filters_and_pinned_sources(self):
+        self.page.goto(self.url + 'ecosystem/')
+        rows = self.page.locator('#register tr')
+        self.assertEqual(rows.count(), 54)
+        visible = self.page.locator('#register tr:visible')
+        for mode, expected in (('all',54),('permissive',42),('review',12),('fork',13)):
+            self.page.locator('#license-filter').select_option(mode)
+            self.assertEqual(visible.count(), expected, mode)
+            self.assertEqual(self.page.locator('#count').inner_text(), str(expected)+' research candidates')
+        self.page.locator('#license-filter').select_option('review')
+        self.page.locator('#query').fill('paperclip')
+        self.assertEqual(visible.count(),1)
+        self.page.locator('#query').fill('no-such-gawe-candidate')
+        self.assertEqual(visible.count(),0)
+        self.page.locator('#query').fill('')
+        self.page.locator('#license-filter').select_option('all')
+        self.assertEqual(visible.count(),54)
+        for name in ('audit-c02.json','audit-c03.json','audit-c04.json'):
+            self.assertEqual(self.page.locator('a[href="'+name+'"]').count(),1)
+        def read_json(name):
+            with urllib.request.urlopen(self.url+'ecosystem/'+name, timeout=5) as res:
+                return json.load(res)
+        audit=read_json('audit-c02.json')
+        lineage=read_json('audit-c03.json')
+        self.assertEqual(len(audit['rows']),54)
+        self.assertEqual(len(lineage['forks']),13)
+        self.assertEqual(len(audit['templates']),16)
+        self.assertEqual(sum(t['roleSlots'] for t in audit['templates']),444)
+        for template in audit['templates']:
+            base='https://github.com/paperclipai/companies/'
+            self.assertEqual(self.page.locator('a[href="'+base+'tree/'+audit['companyPin']+'/'+template['slug']+'"]').count(),2)
+            self.assertEqual(self.page.locator('a[href="'+base+'blob/'+audit['companyPin']+'/'+template['slug']+'/LICENSE"]').count(),1)
+        self.assertEqual(read_json('audit-c04.json')['checkpoint'],'GAWE-C04')
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
 
 if __name__ == '__main__': unittest.main(verbosity=2)
