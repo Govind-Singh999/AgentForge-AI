@@ -1,5 +1,4 @@
 import { tours } from './tour-copy.js';
-import { mountGuide } from './lab-guide.js';
 
 // The labels match the English headings visitors see on the site.
 const chapters = [
@@ -18,42 +17,6 @@ const chapters = [
 ];
 
 const baseLanguage = locale => locale.toLowerCase().split(/[-_]/)[0];
-
-function preparePortrait(panel, reduced) {
-  const canvas = panel.querySelector('canvas');
-  const fallback = panel.querySelector('img');
-  let draw, frame, lastFrame = 0;
-  function showPicture() {
-    cancelAnimationFrame(frame);
-    canvas.hidden = true;
-    fallback.hidden = false;
-  }
-  canvas.addEventListener('webglcontextlost', showPicture);
-  function animate(time) {
-    if (panel.hidden || reduced.matches || document.hidden) return;
-    if (time - lastFrame >= 40) {
-      draw(time/1000, panel.hasAttribute('data-speaking'));
-      lastFrame = time;
-    }
-    frame = requestAnimationFrame(animate);
-  }
-  function sync() {
-    cancelAnimationFrame(frame);
-    if (panel.hidden || reduced.matches || document.hidden) return showPicture();
-    try {
-      if (draw === undefined) draw = mountGuide(canvas);
-      if (!draw) return showPicture();
-      canvas.hidden = false;
-      fallback.hidden = true;
-      frame = requestAnimationFrame(animate);
-    } catch {
-      showPicture();
-    }
-  }
-  reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  return sync;
-}
 
 // Extra device languages are offered only when a local translation pack is already installed.
 async function addDeviceLanguages(menu, speech) {
@@ -93,7 +56,6 @@ export function createTour({lang, rankVoices, voiceChoice}) {
   const back = get('tour-back'), next = get('tour-next'), play = get('tour-play');
   const voice = get('tour-voice'), exit = get('tour-close');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = preparePortrait(panel,reduced);
   const synth = window.speechSynthesis;
   const canSpeak = Boolean(synth && window.SpeechSynthesisUtterance);
   const targets = chapters.map(([id]) => get(id));
@@ -253,7 +215,6 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     document.body.classList.add('touring');
     panel.hidden = false;
     display(0);
-    portrait();
     topic.focus({preventScroll:true});
   }
 
@@ -264,7 +225,6 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     targets[index].classList.remove('tour-focus');
     document.body.classList.remove('touring');
     document.body.style.removeProperty('--tour-height');
-    portrait();
     origin.focus({preventScroll:true});
   }
 
