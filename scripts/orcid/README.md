@@ -1,0 +1,13 @@
+# ORCID owner verification V2
+References: [ORCID official tutorial](https://info.orcid.org/documentation/api-tutorials/api-tutorial-get-and-authenticated-orcid-id/), [official widget](https://github.com/ORCID/orcid-auth-widget), [OIDC documentation](https://github.com/ORCID/ORCID-Source/blob/main/orcid-web/ORCID_AUTH_WITH_OPENID_CONNECT.md), [production discovery](https://orcid.org/.well-known/openid-configuration).
+
+The browser-only ID-token flow requests read-only openid, with no client secret, access token request, or permanent sign-in claim. The same native Web Crypto verifier checks RS256 against the production JWKS, exact issuer, subject, audience, nonce, expiry, issue time and recent authentication time. State is generated and checked in sessionStorage, then consumed. Callback parameters are removed before other site scripts. If browser CORS or provider compatibility blocks verification, it fails closed. This browser result alone is not durable public evidence.
+
+## Owner steps for durable evidence
+1. After independent review, merge and Pages deployment, open https://govind-singh999.github.io/AgentForge-AI/network/personal/ in the same tab as your sign-in.
+2. Click Prepare permanent verification; authorize openid at ORCID. The registered redirect must match exactly. Copy the one-time verification request (authorization code plus nonce, not a token).
+3. Immediately put that request into temporary GitHub repository secret ORCID_VERIFICATION_REQUEST. Existing ORCID_CLIENT_SECRET remains unchanged. Run ORCID owner verification on main. Never place a request in chat, public commits, issue comments or workflow inputs.
+4. The workflow exchanges the code over TLS, verifies the signed ID token and emits only the iD, authentication time, verification time, run ID and commit in the job summary. It does not persist or publish raw tokens. Delete the temporary secret and clear the clipboard after the run, successful or not.
+5. Only following successful production verification and independent review, submit a separate public-profile change citing the dated run. A permanent label is evidence of historical account control, not an independent certification or ongoing login.
+
+The browser-generated nonce is carried with the short-lived code to the trusted owner workflow; it is not a separate server-issued challenge. Repository administrator control is the trust boundary. GitHub standard public runner usage is subject to applicable quotas. The PR test job receives no secrets. No other scheduled workflow is changed. No external hosting or added dependencies are required.
