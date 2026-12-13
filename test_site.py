@@ -86,12 +86,16 @@ class WebsiteTests(unittest.TestCase):
             ('Customer refunds pending', 'HOLD'),
             ('Account deletion request', 'HOLD'),
             ('VPN access error', 'DRAFT'),
+            ('Invoices need review', 'DRAFT'),
+            ('Charges are disputed', 'DRAFT'),
         )
         for ticket, expected in cases:
             self.page.locator('#ticket').fill(ticket)
             self.page.locator('#route').click()
             result = json.loads(self.page.locator('#route-out').text_content())
             self.assertEqual(result['action'], expected, ticket)
+            if ticket in ('Invoices need review', 'Charges are disputed'):
+                self.assertEqual(result['queue'], 'Finance support', ticket)
         self.assertFalse(self.errors)
 
     def test_no_external_assets(self):
