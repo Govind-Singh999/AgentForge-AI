@@ -36,6 +36,17 @@ class WebsiteTests(unittest.TestCase):
         self.page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(self.url) else r.abort())
         self.page.goto(self.url)
     def tearDown(self): self.page.close()
+    def test_p0_citation_integrity(self):
+        self.page.goto(self.url + 'network/research-center/benchmarks/')
+        self.page.locator('#citation-run').click()
+        result=json.loads(self.page.locator('#citation-result').inner_text())
+        self.assertEqual((result['total'], result['strictMatches'],result['baselineMatches']),(12,12,4))
+        self.assertEqual(result['scope'],'authored synthetic citation integrity fixtures')
+        self.assertEqual(len(result['rows']),12)
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
+
     def test_tracks(self):
         self.assertEqual(self.page.locator('[data-track=core]').count(),15)
         self.assertEqual(self.page.locator('[data-track=related]').count(),5)
