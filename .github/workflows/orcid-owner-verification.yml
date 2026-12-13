@@ -1,0 +1,21 @@
+name: ORCID owner verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run synthetic verification tests
+        run: python3 -m unittest discover -s scripts/orcid -p 'test_*.py'
+      - name: Verify one-time ORCID authorization
+        env:
+          ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
+          ORCID_AUTH_CODE: ${{ secrets.ORCID_AUTH_CODE }}
+        run: python3 scripts/orcid/verify_orcid_owner.py
