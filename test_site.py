@@ -425,4 +425,17 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + path)
         self.assertFalse(self.errors)
 
+    def test_p0_research_evidence_gate(self):
+        self.page.goto(self.url + 'network/research-center/global-ai-missions/')
+        for n in range(1,11):
+            self.assertEqual(self.page.locator('#gsa-s%02d' % n).count(),1)
+        self.page.goto(self.url + 'network/research-center/automated-ai-researcher/')
+        self.page.locator('#run-evidence').click()
+        data=json.loads(self.page.locator('#evidence-result').inner_text())
+        self.assertEqual((data['total'],data['gateMatches'],data['baselineMatches']),(8,8,1))
+        self.assertEqual(data['scope'],'authored synthetic fixtures')
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
+
 if __name__ == '__main__': unittest.main(verbosity=2)
