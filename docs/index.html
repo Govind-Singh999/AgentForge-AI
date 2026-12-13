@@ -29,28 +29,28 @@ header .nav .brand{font-family:inherit;font-size:clamp(1.45rem,3vw,2.15rem);font
   flex:1;
   min-width:0;
   container-type:inline-size;
+  overflow:hidden;
 }
 .developer-copy{
   display:block;
   width:max-content;
-  max-width:76%;
-  text-wrap:balance;
-  animation:developer-sweep 4.6s cubic-bezier(.3,.08,.7,.92) infinite alternate,
+  white-space:nowrap;
+  animation:developer-sweep 13s linear -4s infinite,
             developer-glow 1.15s ease-in-out infinite alternate;
 }
 @keyframes developer-sweep{
-  from{transform:translateX(0)}
-  to{transform:translateX(calc(100cqw - 100%))}
+  from{transform:translateX(-100%)}
+  to{transform:translateX(100cqw)}
 }
 @keyframes developer-glow{
   from{opacity:.86}
   to{opacity:1;text-shadow:0 0 8px rgba(115,255,209,.55)}
 }
 @container (max-width:850px){
-  .developer-copy{animation-duration:3.1s,1.15s}
+  .developer-copy{animation-duration:10s,1.15s}
 }
 @container (max-width:540px){
-  .developer-copy{animation-duration:2s,1.15s}
+  .developer-copy{animation-duration:9s,1.15s;animation-delay:-5s,0s}
 }
 .developer-message button{
   display:grid;place-items:center;flex:none;width:32px;height:32px;
@@ -61,10 +61,94 @@ header .nav .brand{font-family:inherit;font-size:clamp(1.45rem,3vw,2.15rem);font
 .developer-message[data-paused] .developer-copy{animation-play-state:paused}
 .developer-message[data-paused] button::before{width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor;margin-left:3px}
 @media(prefers-reduced-motion:reduce){
-  .developer-message .developer-copy{animation:none;max-width:100%}
+  .developer-message .developer-copy{animation:none;max-width:100%;white-space:normal}
   .developer-message button{display:none}
 }
-</style></head><body><a class="skip" href="#main">Skip to content</a><header id="home"><div class="wrap"><div class="nav"><div class="brand"><div class="brand-heading">GOVIND AI LABS <span class="open-source-identity"><span class="brand-dash" aria-hidden="true">–</span> Independent Open-Source Research Initiative</span></div><span class="brand-subtitle">Advanced <span class="brand-ai-accent">Artificial Intelligence</span> Research &amp; Development (R&amp;D) Center</span><div class="developer-message">
+</style><style>
+.brand-row{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+.world-time{
+  background:#0f293bd9;border:1px solid #507685;border-radius:10px;
+  padding:8px 6px 6px;color:#edf9fe;font:500 12px/1.35 system-ui,sans-serif;
+  letter-spacing:0;font-variant-numeric:tabular-nums;text-align:center;
+}
+#zone-times{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));container-type:inline-size}
+#zone-times time+time{border-left:1px solid #385969}
+#zone-times b{font-size:11px;color:#a4ecd9}
+#zone-times small{font-size:9px;color:#cadeec}
+#zone-times span{display:block;font:650 11px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#zone-dates{font-size:11px;color:#d9e9f1;margin:4px 2px 6px}
+#zone-dates div{display:flex;justify-content:space-between;gap:4px}
+#zone-dates b{color:#a4ecd9;white-space:nowrap}
+#zone-dates:has(div:only-child) div{justify-content:center}
+.time-tools{display:flex;gap:6px}
+.world-time button{
+  cursor:pointer;background:#1c4056;color:#ecfafb;font:600 12px/1.35 system-ui;
+  border:1px solid #547786;border-radius:6px;padding:5px 6px;
+}
+.time-tools button{flex:1}
+.world-time button:is(:hover,[aria-expanded=true]){background:#27556c;border-color:#83e0c6}
+.world-time :focus-visible{outline:2px solid #ffd283;outline-offset:1px}
+.time-tools span{color:#9ef1da;white-space:nowrap}
+.time-panel{padding:7px 0 2px}
+.time-panel button{min-width:78px;margin:3px}
+.time-panel [data-toggle]{background:#87e0ca;color:#10283d}
+.time-panel [data-toggle]:hover{background:#b9f6e7}
+.time-panel [role=timer]{font:600 24px/1.5 ui-monospace,monospace}
+.time-inputs:not([hidden]){display:flex;justify-content:center;gap:10px}
+.time-inputs input{display:block;margin:3px auto;padding:5px;width:60px;background:#fff;color:#122e45;border:0;border-radius:4px;font-size:16px}
+#time-status:not(:empty){color:#ffdf94;margin-top:5px}
+@media(max-width:1190px){
+  .brand-row{grid-template-columns:minmax(0,1fr) minmax(290px,31%)}
+}
+@media(max-width:900px){
+  .brand-row{display:contents}
+  .nav .brand{display:flex;flex-direction:column;min-width:0}
+  .world-time{order:1;margin-top:10px;align-self:center;width:min(100%,510px)}
+
+  #zone-dates{max-width:310px;margin-inline:auto}
+}
+@container (min-width:330px){#zone-times span{font-size:13px}}
+@container (max-width:285px){#zone-times span{font-size:10px}}
+@media(min-width:901px) and (max-width:1190px){
+  .brand-heading,.brand-subtitle{text-wrap:balance}
+}
+@media(max-width:360px){#zone-dates{font-size:10px}}
+.rolling-count{overflow:hidden;position:relative;font-variant-numeric:tabular-nums;-webkit-text-fill-color:transparent}
+.rolling-count .count-tape{
+  position:absolute;inset:0;font:inherit;line-height:1.2;color:inherit;
+  white-space:pre;pointer-events:none;user-select:none;
+  -webkit-text-fill-color:currentColor;
+}
+.count-tape::before{content:attr(data-numbers)}
+@media print{.rolling-count{-webkit-text-fill-color:currentColor}.count-tape{display:none}}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header id="home"><div class="wrap"><div class="nav"><div class="brand"><div class="brand-row"><div class="brand-titles"><div class="brand-heading">GOVIND AI LABS <span class="open-source-identity"><span class="brand-dash" aria-hidden="true">–</span> Independent Open-Source Research Initiative</span></div><span class="brand-subtitle">Advanced <span class="brand-ai-accent">Artificial Intelligence</span> Research &amp; Development (R&amp;D) Center</span></div>
+<div class="world-time" role="group" aria-label="World clocks and time tools">
+  <div id="zone-times"></div>
+  <div id="zone-dates"></div>
+  <div class="time-tools">
+    <button type="button" aria-controls="lab-watch" aria-expanded="false">Stopwatch <span></span></button>
+    <button type="button" aria-controls="lab-timer" aria-expanded="false">Timer <span></span></button>
+  </div>
+  <div id="lab-watch" class="time-panel" hidden>
+    <div role="timer" aria-label="Elapsed time">00:00:00.00</div>
+    <button type="button" data-toggle>Start</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div id="lab-timer" class="time-panel" hidden>
+    <div class="time-inputs">
+      <label>Hours<input type="number" min="0" max="99" value="0" inputmode="numeric" required></label>
+      <label>Minutes<input type="number" min="0" max="59" value="5" inputmode="numeric" required></label>
+      <label>Seconds<input type="number" min="0" max="59" value="0" inputmode="numeric" required></label>
+    </div>
+    <div role="timer" aria-label="Time remaining" hidden></div>
+    <button type="button" data-toggle>Start</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <div role="status" id="time-status"></div>
+</div>
+</div>
+<div class="developer-message">
   <div class="developer-track">
     <span class="developer-copy">Helping developers build, test, and learn with practical AI tools.</span>
   </div>
@@ -151,4 +235,229 @@ function capabilityReply(){const local={hi:'मैं आपके सवाल�
 async function submit(text){const q=String(text).trim().slice(0,300);if(!q)return;if(/^(?:please\s+)?(?:stop(?:\s+(?:it|talking|listening|voice|now))?|be quiet|shut up|mute|चुप(?:\s+रहो|\s+हो जाओ)?|बंद करो|बस करो)(?:[.!?,\s]+(?:please|nonsense|now))?[.!?।\s]*$/iu.test(q)){stop();message.value='';return}cancelSmart();const run=smartRun;message.value='';append('You',q);await autoLanguage(q);if(run!==smartRun||panel.hidden)return;const requested=requestedLanguage(q);if(requested){lang.value=requested;resetModel();voiceChoice.value='';refreshVoices();const reply=nativeLine(4);append('Govind',reply,[]);voice(reply,requested);return}if(capabilityQuestion(q)){const reply=capabilityReply();append('Govind',reply,[]);voice(reply,lang.value);return}const chat=smallTalk(q);if(chat){append('Govind',chat,[]);voice(chat,lang.value);return}if(accessMode.value==='auto'||accessMode.value==='local'){const localRequest=/^(?:how many|count|total)\s+(?:public\s+)?(?:repositories|repos|projects)\b|^कितने\s+(?:प्रोजेक्ट|रिपॉजिटरी)/iu.test(q)||/^(?:search|find|खोजो|ढूंढो)\s+/iu.test(q);if(localRequest){const r=answer(q,lang.value,catalog,targets);if(r.links.length===0||r.links.some(x=>x.url.startsWith('https://github.com/Govind-Singh999/'))){append('Assistant',r.text,r.links);voice(r.text);return}}}const follow=followupQuery(q);const isSearch=explicitSearch(q)||!!follow||/\b(?:govind ai labs|orcid|our projects|your projects|your research|your portfolio)\b/i.test(q);if(accessMode.value==='auto'&&!isSearch){modelBusy=true;cancelRestart();const ready=await readyBrowserModel();if(run!==smartRun||panel.hidden){modelBusy=false;return}if(ready){const replied=await modelReply(q);if(run!==smartRun||panel.hidden)return;if(replied)return}modelBusy=false;const reply=localWords().unknown;append('Govind',reply,externalSearch(q,'web').links);sayStatus('Ready for your next message.');schedule();return}const searchQuery=follow||q;const intent=smartIntent(searchQuery,accessMode.value);if(intent.kind!=='local'){lastTopic=intent.clean;lastQuery=q}if(intent.kind==='local'){const r=answer(q,lang.value,catalog,targets);append('Assistant',r.text,r.links);if(r.navigate){stop();if(r.navigate.startsWith('#')){shut();location.hash=r.navigate.slice(1)}else location.assign(r.navigate);return}voice(r.text);return}
 if(!document.getElementById('lab-public-consent').checked){const links=intent.kind==='utah'?utahLinks(intent):externalSearch(intent.clean,intent.kind==='github'?'github':'web').links;append('Assistant','Enable public API search to receive supported results inside chat, or open these search links.',links);sayStatus('Search links ready.');voice(nativeLine(0),lang.value);return}
 const controller=new AbortController();smartAbort=controller;const timeout=setTimeout(()=>controller.abort(),12000);sayStatus('Searching public sources…');try{const r=await publicResults(intent,controller.signal);if(run!==smartRun||panel.hidden)return;append('Assistant',r.text,r.links);sayStatus('Search completed. Check sources before relying on results.');speakSearch(r.text,1)}catch{if(run!==smartRun||panel.hidden)return;append('Assistant','Public search timed out or failed. Open a search link to continue.',intent.kind==='utah'?utahLinks(intent):externalSearch(intent.clean,intent.kind==='github'?'github':'web').links);sayStatus('Search unavailable. Links provided.');speakSearch('The search is unavailable. Links are provided.',3)}finally{clearTimeout(timeout);if(smartAbort===controller){smartAbort=null;if(!talking)schedule()}}}
-document.getElementById('lab-public-consent').addEventListener('change',ev=>{if(!ev.target.checked)cancelSmart()});function listen(){if(!Recognition||panel.hidden||rec||talking||smartAbort||modelBusy||!active)return;received=false;const instance=new Recognition(),token=generation;rec=instance;instance.lang=lang.value;instance.continuous=false;instance.interimResults=true;instance.onstart=()=>{if(rec!==instance||token!==generation)return;state('listening');mic.textContent='Pause voice';sayStatus('Listening…')};instance.onresult=ev=>{if(rec!==instance||token!==generation||received)return;const result=ev.results[ev.resultIndex];if(!result.isFinal){sayStatus('Listening: '+result[0].transcript.slice(0,120));return}received=true;const text=result[0].transcript;try{instance.stop()}catch{}submit(text)};instance.onerror=ev=>{if(rec!==instance||token!==generation)return;if(ev.error==='no-speech'||ev.error==='aborted'){sayStatus('Waiting for speech…');return}active=false;cancelRestart();state('idle');mic.textContent='Talk';sayStatus('Voice paused: '+ev.error+'. Click Talk to retry.')};instance.onend=()=>{if(rec!==instance||token!==generation)return;rec=null;if(!talking&&!smartAbort&&!modelBusy){state('idle');if(active&&continuous.checked){cancelRestart();restart=setTimeout(()=>{restart=null;listen()},received?250:1200)}else{active=false;mic.textContent='Talk';sayStatus('Microphone off.')}}};try{instance.start()}catch{rec=null;active=false;mic.textContent='Start mic';sayStatus('Could not start microphone. Use text.')}}$('lab-send').addEventListener('click',()=>{stop();submit(message.value)});message.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();stop();submit(message.value)}});mic.addEventListener('click',()=>{if(rec||active||talking){stop();return}beginConversation()});$('lab-stop').addEventListener('click',()=>{speak.checked=false;stop()});speak.addEventListener('change',()=>{if(!speak.checked&&talking){generation++;talking=false;active=false;cancelRestart();if(syn)syn.cancel();if(rec){const old=rec;rec=null;try{old.abort()}catch{}}state('idle');mic.textContent='Start mic'}});continuous.addEventListener('change',()=>{if(!continuous.checked){active=false;cancelRestart()}});lang.addEventListener('change',()=>{stop();resetModel();voiceChoice.value='';refreshVoices();modelStatus.textContent='Language changed. Click Talk to continue.'});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!rec&&!talking&&!smartAbort&&!modelBusy)schedule()});window.addEventListener('pagehide',()=>{stop();resetModel()});if(!Recognition){mic.disabled=true;continuous.disabled=true;sayStatus('Voice recognition is not supported in this browser. Text search is available.')}if(!syn||typeof SpeechSynthesisUtterance!=='function')speak.disabled=true;})();</script><script>(()=>{const panel=document.getElementById('live-research-worldwide'),viewport=document.getElementById('live-research-viewport'),list=document.getElementById('live-research-list'),pause=document.getElementById('live-research-pause'),status=document.getElementById('live-research-status');if(!panel||!viewport||!list||!pause||!status)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)'),base=new URL('blog/', /^https?:/.test(document.baseURI)?document.baseURI:document.querySelector('link[rel=canonical]').href);let paused=false,hover=false,busy=false,lastSignature='',holdUntil=0;pause.hidden=false;function syncPause(){pause.textContent=paused||reduced.matches?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused||reduced.matches));pause.disabled=reduced.matches}syncPause();if(reduced.addEventListener)reduced.addEventListener('change',syncPause);pause.addEventListener('click',()=>{paused=!paused;syncPause()});viewport.addEventListener('mouseenter',()=>hover=true);viewport.addEventListener('mouseleave',()=>hover=false);viewport.addEventListener('touchstart',()=>{holdUntil=Date.now()+12000},{passive:true});viewport.addEventListener('wheel',()=>{holdUntil=Date.now()+8000},{passive:true});setInterval(()=>{if(paused||hover||reduced.matches||document.hidden||viewport.contains(document.activeElement)||Date.now()<holdUntil)return;const max=viewport.scrollHeight-viewport.clientHeight;if(max<=1)return;if(viewport.scrollTop>=max-1){viewport.scrollTop=0;holdUntil=Date.now()+1000}else viewport.scrollTop+=1},45);function safeUrl(raw,against){try{const u=new URL(raw,against);return ['http:','https:'].includes(u.protocol)?u:null}catch{return null}}function fetchText(url){return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Feed HTTP '+r.status);return r.text()})}const parse=t=>new DOMParser().parseFromString(t,'text/html');async function sourceFor(u){try{const doc=parse(await fetchText(u.href));for(const h of doc.querySelectorAll('main h2,main h3')){if(!/^(primary sources|sources?|references|source notes|source links|further reading)\b/i.test(h.textContent.trim()))continue;const links=[];for(let n=h.nextElementSibling;n&&!/^H[1-6]$/.test(n.tagName)&&links.length<2;n=n.nextElementSibling){for(const a of n.querySelectorAll('a[href]')){const url=safeUrl(a.getAttribute('href'),u.href),label=a.textContent.trim();if(url&&label&&!links.some(x=>x.url===url.href)){links.push({url:url.href,label:label.slice(0,115)});if(links.length===2)break}}}if(links.length)return links}}catch{}return [{url:u.href,label:'GOVIND AI LABS Research Blog (publisher)'}]}function render(items){const frag=document.createDocumentFragment();for(const x of items){const li=document.createElement('li'),time=document.createElement('time'),a=document.createElement('a'),src=document.createElement('div');time.dateTime=x.date;time.textContent=x.date||'Date not listed';a.className='live-story-title';a.href=x.url;a.textContent=x.title;src.className='live-story-source';src.append('Source: ');x.sources.forEach((s,i)=>{if(i)src.append(' · ');const l=document.createElement('a');l.href=s.url;l.textContent=s.label;src.append(l)});li.append(time,a,src);frag.append(li)}const oldTop=viewport.scrollTop;list.replaceChildren(frag);viewport.scrollTop=Math.min(oldTop,Math.max(0,viewport.scrollHeight-viewport.clientHeight))}async function refresh(){if(busy)return;busy=true;try{const doc=parse(await fetchText(new URL('index.html',base).href)),items=[],seen=new Set();for(const [i,card] of [...doc.querySelectorAll('#articles article')].entries()){const a=card.querySelector('h2 a[href],h3 a[href]');if(!a)continue;const u=safeUrl(a.getAttribute('href'),base.href);if(!u||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||seen.has(u.href))continue;const title=a.textContent.trim();if(!title)continue;seen.add(u.href);const date=(card.querySelector('time')?.getAttribute('datetime')||card.querySelector('.label')?.textContent||'').match(/\d{4}-\d{2}-\d{2}/)?.[0]||'';items.push({title,url:u.href,date,i,u})}if(!items.length)throw Error('No published articles');items.sort((a,b)=>b.date.localeCompare(a.date)||a.i-b.i);const latest=items.slice(0,8),signature=JSON.stringify(latest.map(({date,url,title})=>({date,url,title})));if(signature!==lastSignature&&!viewport.contains(document.activeElement)){const enriched=await Promise.all(latest.map(async x=>({...x,sources:await sourceFor(x.u)})));if(!viewport.contains(document.activeElement)){render(enriched);lastSignature=signature}}panel.dataset.stale='false';status.textContent='Checked '+new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(new Date())+' · 5 min refresh'}catch{panel.dataset.stale='true';status.textContent='Showing saved headlines · retrying'}finally{busy=false}}refresh();setInterval(refresh,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})})();</script><script>(()=>{const b=document.querySelector('[data-lab-theme-toggle]');if(!b)return;b.addEventListener('click',()=>{const dark=document.documentElement.dataset.labTheme!=='dark';document.documentElement.dataset.labTheme=dark?'dark':'light';b.setAttribute('aria-pressed',String(dark));b.textContent=dark?'Light mode':'Dark mode'})})();</script></body></html>
+document.getElementById('lab-public-consent').addEventListener('change',ev=>{if(!ev.target.checked)cancelSmart()});function listen(){if(!Recognition||panel.hidden||rec||talking||smartAbort||modelBusy||!active)return;received=false;const instance=new Recognition(),token=generation;rec=instance;instance.lang=lang.value;instance.continuous=false;instance.interimResults=true;instance.onstart=()=>{if(rec!==instance||token!==generation)return;state('listening');mic.textContent='Pause voice';sayStatus('Listening…')};instance.onresult=ev=>{if(rec!==instance||token!==generation||received)return;const result=ev.results[ev.resultIndex];if(!result.isFinal){sayStatus('Listening: '+result[0].transcript.slice(0,120));return}received=true;const text=result[0].transcript;try{instance.stop()}catch{}submit(text)};instance.onerror=ev=>{if(rec!==instance||token!==generation)return;if(ev.error==='no-speech'||ev.error==='aborted'){sayStatus('Waiting for speech…');return}active=false;cancelRestart();state('idle');mic.textContent='Talk';sayStatus('Voice paused: '+ev.error+'. Click Talk to retry.')};instance.onend=()=>{if(rec!==instance||token!==generation)return;rec=null;if(!talking&&!smartAbort&&!modelBusy){state('idle');if(active&&continuous.checked){cancelRestart();restart=setTimeout(()=>{restart=null;listen()},received?250:1200)}else{active=false;mic.textContent='Talk';sayStatus('Microphone off.')}}};try{instance.start()}catch{rec=null;active=false;mic.textContent='Start mic';sayStatus('Could not start microphone. Use text.')}}$('lab-send').addEventListener('click',()=>{stop();submit(message.value)});message.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();stop();submit(message.value)}});mic.addEventListener('click',()=>{if(rec||active||talking){stop();return}beginConversation()});$('lab-stop').addEventListener('click',()=>{speak.checked=false;stop()});speak.addEventListener('change',()=>{if(!speak.checked&&talking){generation++;talking=false;active=false;cancelRestart();if(syn)syn.cancel();if(rec){const old=rec;rec=null;try{old.abort()}catch{}}state('idle');mic.textContent='Start mic'}});continuous.addEventListener('change',()=>{if(!continuous.checked){active=false;cancelRestart()}});lang.addEventListener('change',()=>{stop();resetModel();voiceChoice.value='';refreshVoices();modelStatus.textContent='Language changed. Click Talk to continue.'});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active&&!rec&&!talking&&!smartAbort&&!modelBusy)schedule()});window.addEventListener('pagehide',()=>{stop();resetModel()});if(!Recognition){mic.disabled=true;continuous.disabled=true;sayStatus('Voice recognition is not supported in this browser. Text search is available.')}if(!syn||typeof SpeechSynthesisUtterance!=='function')speak.disabled=true;})();</script><script>(()=>{const panel=document.getElementById('live-research-worldwide'),viewport=document.getElementById('live-research-viewport'),list=document.getElementById('live-research-list'),pause=document.getElementById('live-research-pause'),status=document.getElementById('live-research-status');if(!panel||!viewport||!list||!pause||!status)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)'),base=new URL('blog/', /^https?:/.test(document.baseURI)?document.baseURI:document.querySelector('link[rel=canonical]').href);let paused=false,hover=false,busy=false,lastSignature='',holdUntil=0;pause.hidden=false;function syncPause(){pause.textContent=paused||reduced.matches?'Play':'Pause';pause.setAttribute('aria-pressed',String(paused||reduced.matches));pause.disabled=reduced.matches}syncPause();if(reduced.addEventListener)reduced.addEventListener('change',syncPause);pause.addEventListener('click',()=>{paused=!paused;syncPause()});viewport.addEventListener('mouseenter',()=>hover=true);viewport.addEventListener('mouseleave',()=>hover=false);viewport.addEventListener('touchstart',()=>{holdUntil=Date.now()+12000},{passive:true});viewport.addEventListener('wheel',()=>{holdUntil=Date.now()+8000},{passive:true});setInterval(()=>{if(paused||hover||reduced.matches||document.hidden||viewport.contains(document.activeElement)||Date.now()<holdUntil)return;const max=viewport.scrollHeight-viewport.clientHeight;if(max<=1)return;if(viewport.scrollTop>=max-1){viewport.scrollTop=0;holdUntil=Date.now()+1000}else viewport.scrollTop+=1},45);function safeUrl(raw,against){try{const u=new URL(raw,against);return ['http:','https:'].includes(u.protocol)?u:null}catch{return null}}function fetchText(url){return fetch(url,{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Feed HTTP '+r.status);return r.text()})}const parse=t=>new DOMParser().parseFromString(t,'text/html');async function sourceFor(u){try{const doc=parse(await fetchText(u.href));for(const h of doc.querySelectorAll('main h2,main h3')){if(!/^(primary sources|sources?|references|source notes|source links|further reading)\b/i.test(h.textContent.trim()))continue;const links=[];for(let n=h.nextElementSibling;n&&!/^H[1-6]$/.test(n.tagName)&&links.length<2;n=n.nextElementSibling){for(const a of n.querySelectorAll('a[href]')){const url=safeUrl(a.getAttribute('href'),u.href),label=a.textContent.trim();if(url&&label&&!links.some(x=>x.url===url.href)){links.push({url:url.href,label:label.slice(0,115)});if(links.length===2)break}}}if(links.length)return links}}catch{}return [{url:u.href,label:'GOVIND AI LABS Research Blog (publisher)'}]}function render(items){const frag=document.createDocumentFragment();for(const x of items){const li=document.createElement('li'),time=document.createElement('time'),a=document.createElement('a'),src=document.createElement('div');time.dateTime=x.date;time.textContent=x.date||'Date not listed';a.className='live-story-title';a.href=x.url;a.textContent=x.title;src.className='live-story-source';src.append('Source: ');x.sources.forEach((s,i)=>{if(i)src.append(' · ');const l=document.createElement('a');l.href=s.url;l.textContent=s.label;src.append(l)});li.append(time,a,src);frag.append(li)}const oldTop=viewport.scrollTop;list.replaceChildren(frag);viewport.scrollTop=Math.min(oldTop,Math.max(0,viewport.scrollHeight-viewport.clientHeight))}async function refresh(){if(busy)return;busy=true;try{const doc=parse(await fetchText(new URL('index.html',base).href)),items=[],seen=new Set();for(const [i,card] of [...doc.querySelectorAll('#articles article')].entries()){const a=card.querySelector('h2 a[href],h3 a[href]');if(!a)continue;const u=safeUrl(a.getAttribute('href'),base.href);if(!u||u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||seen.has(u.href))continue;const title=a.textContent.trim();if(!title)continue;seen.add(u.href);const date=(card.querySelector('time')?.getAttribute('datetime')||card.querySelector('.label')?.textContent||'').match(/\d{4}-\d{2}-\d{2}/)?.[0]||'';items.push({title,url:u.href,date,i,u})}if(!items.length)throw Error('No published articles');items.sort((a,b)=>b.date.localeCompare(a.date)||a.i-b.i);const latest=items.slice(0,8),signature=JSON.stringify(latest.map(({date,url,title})=>({date,url,title})));if(signature!==lastSignature&&!viewport.contains(document.activeElement)){const enriched=await Promise.all(latest.map(async x=>({...x,sources:await sourceFor(x.u)})));if(!viewport.contains(document.activeElement)){render(enriched);lastSignature=signature}}panel.dataset.stale='false';status.textContent='Checked '+new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit'}).format(new Date())+' · 5 min refresh'}catch{panel.dataset.stale='true';status.textContent='Showing saved headlines · retrying'}finally{busy=false}}refresh();setInterval(refresh,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})})();</script><script>(()=>{const b=document.querySelector('[data-lab-theme-toggle]');if(!b)return;b.addEventListener('click',()=>{const dark=document.documentElement.dataset.labTheme!=='dark';document.documentElement.dataset.labTheme=dark?'dark':'light';b.setAttribute('aria-pressed',String(dark));b.textContent=dark?'Light mode':'Dark mode'})})();</script><script>
+(() => {
+  const clock = document.querySelector('.world-time');
+  const times = clock.querySelector('#zone-times');
+  const dates = clock.querySelector('#zone-dates');
+  const zones = [
+    ['Asia/Kolkata', 'India'], ['America/New_York', 'US Eastern'],
+    ['America/Chicago', 'US Central'], ['America/Denver', 'US Mountain'],
+    ['America/Los_Angeles', 'US Pacific']
+  ].map(([timeZone, name]) => {
+    const format = new Intl.DateTimeFormat('en-US', {
+      timeZone, timeZoneName: 'short', weekday: 'long', day: 'numeric',
+      month: 'long', year: 'numeric', hour12: true,
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+    const element = document.createElement('time');
+    element.innerHTML = '<b></b> <small></small><span></span>';
+    times.append(element);
+    return { format, name, element };
+  });
+
+  function ordinal(day) {
+    if (day >= 11 && day <= 13) return day + 'th';
+    return day + (['th','st','nd','rd'][day % 10] || 'th');
+  }
+
+  let previousDates = '';
+  function showClocks(now) {
+    const byDate = new Map();
+    for (const {format, name, element} of zones) {
+      const parts = Object.fromEntries(format.formatToParts(now).map(p => [p.type,p.value]));
+      const zone = name === 'India' ? 'IST' : parts.timeZoneName;
+      const date = ordinal(parts.day) + ' of ' + parts.month + ' ' + parts.year + ', ' + parts.weekday;
+      const digits = [parts.hour, parts.minute, parts.second].join(':');
+      const [label, period, time] = element.children;
+      if (label.textContent !== zone) label.textContent = zone;
+      if (period.textContent !== parts.dayPeriod) period.textContent = parts.dayPeriod;
+      time.textContent = digits;
+      element.dateTime = now.toISOString();
+      element.title = name + ' · ' + date;
+      element.setAttribute('aria-label', [name, digits, parts.dayPeriod, date].join(' '));
+      if (!byDate.has(date)) byDate.set(date,[]);
+      byDate.get(date).push(zone);
+    }
+    const signature = JSON.stringify([...byDate]);
+    if (previousDates === signature) return;
+    previousDates = signature;
+    dates.replaceChildren();
+    for (const [date, group] of byDate) {
+      const row = document.createElement('div');
+      if (byDate.size > 1) {
+        const label = document.createElement('b');
+        label.textContent = group.length === 1 ? group[0] : group[0] + '–' + group.at(-1);
+        row.append(label);
+      }
+      row.append(date);
+      dates.append(row);
+    }
+  }
+
+  const buttons = Array.from(clock.querySelectorAll('.time-tools button'));
+  const status = clock.querySelector('#time-status');
+  const pad = n => String(n).padStart(2,'0');
+  function digital(seconds) {
+    return [Math.floor(seconds/3600), Math.floor(seconds/60)%60, seconds%60].map(pad).join(':');
+  }
+
+  let audio;
+  function chime() {
+    if (!audio || audio.state !== 'running') return;
+    const start = audio.currentTime;
+    for (const [i, frequency] of [660,880,990].entries()) {
+      const note = audio.createOscillator();
+      const volume = audio.createGain();
+      const at = start + i*.21;
+      note.frequency.value = frequency;
+      volume.gain.setValueAtTime(.12, at);
+      volume.gain.exponentialRampToValueAtTime(.0001, at+.34);
+      note.connect(volume).connect(audio.destination);
+      note.start(at);
+      note.stop(at+.36);
+    }
+  }
+
+  function setup(button) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const output = panel.querySelector('[role=timer]');
+    const toggle = panel.querySelector('[data-toggle]');
+    const settings = panel.querySelector('.time-inputs');
+    const compact = button.querySelector('span');
+    const inputs = Array.from(panel.querySelectorAll('input'));
+    let start = null, saved = 0, duration = 0, finished = false;
+    function update(now) {
+      const elapsed = saved + (start === null ? 0 : Math.max(0, now-start));
+      const seconds = settings ? Math.ceil(Math.max(0, duration-elapsed)/1000) : Math.floor(elapsed/1000);
+      const value = digital(seconds);
+      if (settings && duration && !seconds && !finished) {
+        finished = true;
+        start = null;
+        saved = duration;
+        toggle.textContent = 'Restart';
+        status.textContent = 'Time’s up!';
+        chime();
+      }
+      const readout = settings ? value : value + '.' + pad(Math.floor(elapsed/10)%100);
+      if (!panel.hidden && output.textContent !== readout) output.textContent = readout;
+      const short = finished ? 'Done' : start !== null || saved ? value : '';
+      if (compact.textContent !== short) compact.textContent = short;
+      if (start === null) return 1000;
+      if (!panel.hidden && !settings && !document.hidden) return 32;
+      return 1000 - elapsed % 1000;
+    }
+    button.addEventListener('click', () => {
+      const opening = panel.hidden;
+      for (const other of buttons) {
+        const visible = other === button && opening;
+        document.getElementById(other.getAttribute('aria-controls')).hidden = !visible;
+        other.setAttribute('aria-expanded', String(visible));
+      }
+      tick();
+    });
+    toggle.addEventListener('click', () => {
+      const now = Date.now();
+      if (start !== null) {
+        saved += Math.max(0,now-start);
+        start = null;
+        toggle.textContent = 'Resume';
+      } else {
+        if (settings) {
+          if (!inputs.every(input => input.reportValidity())) return;
+          const [hours, minutes, seconds] = inputs.map(input => input.valueAsNumber);
+          duration = ((hours*60 + minutes)*60 + seconds)*1000;
+          if (!duration) {
+            status.textContent = 'Enter at least one second.';
+            inputs[2].focus();
+            return;
+          }
+          if (finished) saved = 0;
+          status.textContent = '';
+          finished = false;
+          settings.hidden = true;
+          output.hidden = false;
+          if (window.AudioContext) {
+            try {
+              audio ??= new AudioContext();
+              audio.resume().catch(() => {});
+            } catch { /* The visible alert works without audio. */ }
+          }
+        }
+        start = now;
+        toggle.textContent = 'Pause';
+      }
+      tick();
+    });
+    panel.querySelector('[data-reset]').addEventListener('click', () => {
+      start = null;
+      saved = duration = 0;
+      finished = false;
+      toggle.textContent = 'Start';
+      if (settings) {
+        settings.hidden = false;
+        output.hidden = true;
+        status.textContent = '';
+      }
+      tick();
+    });
+    return update;
+  }
+
+  const tools = buttons.map(setup);
+  let timeout, previousSecond = -1;
+  function tick() {
+    clearTimeout(timeout);
+    const now = Date.now(), second = Math.floor(now/1000);
+    if (second !== previousSecond) {
+      showClocks(new Date(now));
+      previousSecond = second;
+    }
+    const delays = tools.map(update => update(now));
+    timeout = setTimeout(tick, Math.min(1000-now%1000, ...delays));
+  }
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  tick();
+})();
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+  function roll(number) {
+    const final = number.textContent.trim();
+    const total = Number(final);
+    if (!Number.isInteger(total) || total <= 0 || reduced.matches) return;
+    // Keep the exact value in the DOM for screen readers, copying and printing.
+    const step = total > 100 ? 10 * Math.ceil(total / 300) : total >= 50 ? 10 : total >= 20 ? 5 : 1;
+    const frames = [];
+    for (let i = 0; i < total; i += step) frames.push(String(i));
+    frames.push(final);
+    const tape = document.createElement('span');
+    tape.className = 'count-tape';
+    tape.setAttribute('aria-hidden','true');
+    tape.dataset.numbers = frames.join('\n');
+    number.classList.add('rolling-count');
+    number.append(tape);
+    const motion = tape.animate([
+      {transform:'translateY(0)'},
+      {transform:'translateY(-' + (frames.length - 1) * 1.2 + 'em)'}
+    ], {duration: 1150 + frames.length * 45, easing:'cubic-bezier(.26,.12,.26,1)',fill:'forwards'});
+    function finish() {
+      tape.remove();
+      number.classList.remove('rolling-count');
+      reduced.removeEventListener('change',finish);
+    }
+    motion.onfinish = motion.oncancel = finish;
+    reduced.addEventListener('change',finish);
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      roll(entry.target);
+    }
+  }, {threshold:.25});
+  document.querySelectorAll('#portfolio-overview a strong, .stats .stat strong').forEach(el => observer.observe(el));
+})();
+</script>
+</body></html>
