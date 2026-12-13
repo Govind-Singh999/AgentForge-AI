@@ -401,4 +401,16 @@ class WebsiteTests(unittest.TestCase):
             self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'), slug)
         self.assertFalse(self.errors)
 
+    def test_global_ai_research_mission(self):
+        path = 'network/research-center/global-ai-missions/'
+        self.assertEqual(self.page.locator('nav a[href="' + path + '"]').count(), 1)
+        response = self.page.goto(self.url + path)
+        self.assertEqual(response.status, 200)
+        self.assertEqual(self.page.locator('h1').count(), 1)
+        self.assertEqual(self.page.locator('a[rel="noopener noreferrer"]').count(), 16)
+        self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + path)
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
+
 if __name__ == '__main__': unittest.main(verbosity=2)
