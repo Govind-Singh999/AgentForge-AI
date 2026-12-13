@@ -159,6 +159,55 @@ class WebsiteTests(unittest.TestCase):
         self.page.locator('#lab-close').click()
         self.assertFalse(self.page.locator('#assistant').is_visible())
         self.assertFalse(self.errors)
+    def test_tour_portrait_and_recordings(self):
+        self.page.set_viewport_size({'width':390,'height':844})
+        self.page.evaluate("""() => {
+          window.recordings = []
+          window.Audio = class extends Audio {
+            constructor() { super(); recordings.push(this) }
+          }
+        }""")
+        self.page.locator('#start-tour').click()
+        self.page.locator('#guide-size canvas').wait_for()
+        self.page.wait_for_selector('#lab-tour[data-speaking]')
+        self.page.wait_for_function('recordings[0]?.currentTime > .2')
+        self.page.locator('#guide-size').click()
+        self.assertEqual(self.page.locator('#guide-size').get_attribute('aria-pressed'),'true')
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.page.locator('#tour-play').click()
+        self.assertTrue(self.page.evaluate('recordings[0].paused'))
+        self.assertIsNone(self.page.locator('#lab-tour').get_attribute('data-speaking'))
+        self.page.locator('#tour-play').click()
+        self.page.locator('#tour-next').click()
+        self.page.wait_for_function('recordings.at(-1).currentTime > .1')
+        self.assertTrue(self.page.evaluate('recordings.slice(0,-1).every(c=>c.paused)'))
+        self.page.locator('#tour-close').click()
+        self.assertTrue(self.page.evaluate('recordings.every(c=>c.paused)'))
+        self.assertFalse(self.errors)
+
+    def test_tour_speech_timing(self):
+        self.page.goto(self.url)
+        result=self.page.evaluate("""async () => {
+          const {recordedMotion,nativeMotion}=await import('./assets/guide/speech.js')
+          const {tracks}=await import('./assets/guide/cues.js')
+          const {tours}=await import('./assets/tour-copy.js')
+          const player={currentTime:0,readyState:4,paused:false,ended:false}
+          const recorded=recordedMotion('R12M6A6R12',player)
+          const silent=recorded.read()[4]===0
+          player.currentTime=.35
+          const sealed=recorded.read()[1]>.95
+          player.currentTime=.48
+          const open=recorded.read()[0]>12
+          player.paused=true
+          const paused=recorded.read()[4]===0
+          const native=nativeMotion({text:'बोलो आप',rate:1},0)
+          native.boundary(5,500)
+          return [tours.en.lines.every((line,i)=>tracks[i][0]===line),
+            silent,sealed,open,paused,native.read(520)[0]>12]
+        }""")
+        self.assertEqual(result,[True]*6)
+        self.assertFalse(self.errors)
+
     def test_network_premium_layout(self):
         paths=['index.html']+[str(p.relative_to(ROOT)) for p in sorted((ROOT/'network').glob('*/index.html'))]+['blog/index.html']
         for path in paths:

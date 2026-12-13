@@ -1,4 +1,5 @@
 import { tours } from './tour-copy.js';
+import { createGuide } from './guide/player.js';
 
 // The labels match the English headings visitors see on the site.
 const chapters = [
@@ -52,12 +53,16 @@ async function translateCopy(code) {
 export function createTour({lang, rankVoices, voiceChoice}) {
   const get = id => document.getElementById(id);
   const panel = get('lab-tour'), caption = get('tour-caption');
+  const portrait = get('guide-size');
+  const guide = createGuide(portrait);
   const topic = get('tour-topic'), language = get('tour-language');
   const back = get('tour-back'), next = get('tour-next'), play = get('tour-play');
   const voice = get('tour-voice'), exit = get('tour-close');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const synth = window.speechSynthesis;
-  const canSpeak = Boolean(synth && window.SpeechSynthesisUtterance);
+  const nativeSpeech = Boolean(synth && window.SpeechSynthesisUtterance);
+  const recorded = () => locale === 'en-US' && typeof Audio !== 'undefined' && !voiceChoice.value;
+  const canSpeak = () => nativeSpeech || recorded();
   const targets = chapters.map(([id]) => get(id));
   const last = chapters.length-1;
   let index = 0, generation = 0, speaker, timeout, origin, locale, copy;
@@ -90,7 +95,7 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     play.textContent = paused ? resume : stop;
     voice.textContent = textOnly ? unavailable : sound ? on : off;
     voice.setAttribute('aria-pressed',String(sound && !textOnly));
-    voice.disabled = !canSpeak || translating;
+    voice.disabled = !canSpeak() || translating;
     exit.setAttribute('aria-label',closeText);
     topic.disabled = play.disabled = next.disabled = translating;
     document.body.style.setProperty('--tour-height',(panel.offsetHeight + 34) + 'px');
@@ -100,8 +105,9 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     generation++;
     clearTimeout(timeout);
     panel.removeAttribute('data-speaking');
+    guide.stop();
     if (speaker) {
-      speaker.onstart = speaker.onend = speaker.onerror = null;
+      speaker.onstart = speaker.onend = speaker.onerror = speaker.onboundary = speaker.onpause = speaker.onresume = null;
       speaker = null;
       synth.cancel();
     }
@@ -117,17 +123,8 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     if (paused || panel.hidden) return;
     const line = copy.lines[index];
     const readingTime = Math.max(7600,Math.min(20000,line.length * 84));
-    if (!sound || !canSpeak) return schedule(readingTime);
+    if (!sound || !canSpeak()) return schedule(readingTime);
     const token = generation;
-    const utterance = new SpeechSynthesisUtterance(line);
-    utterance.lang = locale;
-    const voices = synth.getVoices();
-    const choices = rankVoices(voices,locale);
-    const preferred = choices.find(v => v.voiceURI === voiceChoice.value)
-      || choices.find(v => /female|samantha|ava\b|zira|jenny|aria\b|neerja|swara|kalpana|susan|sara\b|heera|karen|helena|kyoko|monica|paulina|petra\b|yuna\b/i.test(v.name))
-      || choices[0];
-    if (preferred) utterance.voice = preferred;
-    utterance.rate = .97;
     function useCaptions() {
       if (generation !== token) return;
       cancelStep();
@@ -135,9 +132,7 @@ export function createTour({lang, rankVoices, voiceChoice}) {
       updateControls();
       schedule(readingTime);
     }
-    if (voices.length && !preferred) return useCaptions();
-    speaker = utterance;
-    utterance.onstart = () => {
+    function started() {
       if (generation !== token) return;
       if (textOnly) {
         textOnly = false;
@@ -146,17 +141,51 @@ export function createTour({lang, rankVoices, voiceChoice}) {
       panel.setAttribute('data-speaking','');
       clearTimeout(timeout);
       timeout = setTimeout(useCaptions,45000);
-    };
-    utterance.onend = () => {
+    }
+    function ended() {
       if (generation !== token) return;
       clearTimeout(timeout);
+      guide.stop();
       panel.removeAttribute('data-speaking');
       speaker = null;
       schedule(1700);
-    };
-    utterance.onerror = useCaptions;
-    timeout = setTimeout(useCaptions,5000);
-    try { synth.speak(utterance); } catch { useCaptions(); }
+    }
+    function native() {
+      if (generation !== token) return;
+      clearTimeout(timeout);
+      if (!nativeSpeech) return useCaptions();
+      const utterance = new SpeechSynthesisUtterance(line);
+      utterance.lang = locale;
+      const voices = synth.getVoices();
+      const choices = rankVoices(voices,locale);
+      const preferred = choices.find(v => v.voiceURI === voiceChoice.value)
+        || choices.find(v => /female|samantha|ava\b|zira|jenny|aria\b|neerja|swara|kalpana|susan|sara\b|heera|karen|helena|kyoko|monica|paulina|petra\b|yuna\b/i.test(v.name))
+        || choices[0];
+      if (preferred) utterance.voice = preferred;
+      utterance.rate = .97;
+      if (voices.length && !preferred) return useCaptions();
+      speaker = utterance;
+      utterance.onstart = utterance.onresume = () => {
+        if (generation !== token) return;
+        guide.speak(utterance);
+        started();
+      };
+      utterance.onboundary = event => {
+        if (generation === token) guide.word(event);
+      };
+      utterance.onpause = () => {
+        if (generation === token) guide.stop();
+      };
+      utterance.onend = ended;
+      utterance.onerror = useCaptions;
+      timeout = setTimeout(useCaptions,5000);
+      try { synth.speak(utterance); } catch { useCaptions(); }
+    }
+    if (recorded()) {
+      timeout = setTimeout(() => { guide.stop(); native(); },5500);
+      if (guide.play(index,line,{start:started,end:ended,fail:native})) return;
+    }
+    native();
   }
 
   function display(position, move = true) {
@@ -198,7 +227,7 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     language.value = locale = rememberedLanguage = tag;
     caption.lang = tag;
     copy = tours[code];
-    textOnly = !canSpeak;
+    textOnly = !canSpeak();
     display(index,false);
   }
 
@@ -210,10 +239,11 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     copy = tours[baseLanguage(locale)];
     caption.lang = locale;
     sound = withSound;
-    textOnly = !canSpeak;
+    textOnly = !canSpeak();
     paused = translating = false;
     document.body.classList.add('touring');
     panel.hidden = false;
+    guide.show();
     display(0);
     topic.focus({preventScroll:true});
   }
@@ -221,7 +251,10 @@ export function createTour({lang, rankVoices, voiceChoice}) {
   function close() {
     if (panel.hidden) return;
     cancelStep();
+    guide.hide();
     panel.hidden = true;
+    panel.removeAttribute('data-large');
+    portrait.setAttribute('aria-pressed','false');
     targets[index].classList.remove('tour-focus');
     document.body.classList.remove('touring');
     document.body.style.removeProperty('--tour-height');
@@ -233,6 +266,12 @@ export function createTour({lang, rankVoices, voiceChoice}) {
     paused = true;
     updateControls();
   }
+  portrait.addEventListener('click', () => {
+    const large = panel.toggleAttribute('data-large');
+    portrait.setAttribute('aria-pressed',String(large));
+    panel.scrollTop = 0;
+    updateControls();
+  });
   back.addEventListener('click', () => display(index-1));
   next.addEventListener('click', () => index === last ? close() : display(index+1));
   topic.addEventListener('change', () => display(topic.selectedIndex));
