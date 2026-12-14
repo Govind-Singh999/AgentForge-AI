@@ -425,4 +425,65 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(self.page.locator('link[rel=canonical]').get_attribute('href'), EXPECTED + path)
         self.assertFalse(self.errors)
 
+
+    def test_gawe_ecosystem_filters_and_pinned_sources(self):
+        self.page.goto(self.url + 'ecosystem/')
+        rows = self.page.locator('#register tr')
+        self.assertEqual(rows.count(), 54)
+        visible = self.page.locator('#register tr:visible')
+        for mode, expected in (('all',54),('permissive',42),('review',12),('fork',13)):
+            self.page.locator('#license-filter').select_option(mode)
+            self.assertEqual(visible.count(), expected, mode)
+            self.assertEqual(self.page.locator('#count').inner_text(), str(expected)+' research candidates')
+        self.page.locator('#license-filter').select_option('review')
+        self.page.locator('#query').fill('paperclip')
+        self.assertEqual(visible.count(),1)
+        self.page.locator('#query').fill('no-such-gawe-candidate')
+        self.assertEqual(visible.count(),0)
+        self.page.locator('#query').fill('')
+        self.page.locator('#license-filter').select_option('all')
+        self.assertEqual(visible.count(),54)
+        for name in ('audit-c02.json','audit-c03.json','audit-c04.json'):
+            self.assertEqual(self.page.locator('a[href="'+name+'"]').count(),1)
+        def read_json(name):
+            with urllib.request.urlopen(self.url+'ecosystem/'+name, timeout=5) as res:
+                return json.load(res)
+        audit=read_json('audit-c02.json')
+        lineage=read_json('audit-c03.json')
+        self.assertEqual(len(audit['rows']),54)
+        self.assertEqual(len(lineage['forks']),13)
+        self.assertEqual(len(audit['templates']),16)
+        self.assertEqual(sum(t['roleSlots'] for t in audit['templates']),444)
+        for template in audit['templates']:
+            base='https://github.com/paperclipai/companies/'
+            self.assertEqual(self.page.locator('a[href="'+base+'tree/'+audit['companyPin']+'/'+template['slug']+'"]').count(),2)
+            self.assertEqual(self.page.locator('a[href="'+base+'blob/'+audit['companyPin']+'/'+template['slug']+'/LICENSE"]').count(),1)
+        self.assertEqual(read_json('audit-c04.json')['checkpoint'],'GAWE-C04')
+        self.page.set_viewport_size({'width':320,'height':800})
+        self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+        self.assertFalse(self.errors)
+
+
+    def test_gawe_provenance_gate(self):
+        self.page.goto(self.url + 'ecosystem/')
+        self.assertEqual(self.page.locator('a[href="audit-c07.json"]').count(),1)
+        result = self.page.evaluate("""async () => {
+            const {validateProvenance} = await import('./provenance-check.mjs');
+            const data = await (await fetch('./audit-c07.json')).json();
+            const audit = await (await fetch('./audit-c02.json')).json();
+            const valid = validateProvenance(data,audit);
+            const clone = () => JSON.parse(JSON.stringify(data));
+            const a = clone(); a.rows[1].sourceEvidence.kind='generation-pin';
+            const b = clone(); b.rows[0].importClearance=true;
+            const c = clone(); c.rows.pop();
+            const d = clone(); d.rows[0].manifestBlob='0'.repeat(40);
+            return {valid, negative:[a,b,c,d].map(x=>validateProvenance(x,audit).length > 0),
+                counts:data.validation.counts, total:data.rows.length};
+        }""")
+        self.assertEqual(result['valid'],[])
+        self.assertEqual(result['negative'],[True]*4)
+        self.assertEqual(result['counts'],{'generation-pin':2,'observed-snapshot':12,'unresolved':2})
+        self.assertEqual(result['total'],16)
+        self.assertFalse(self.errors)
+
 if __name__ == '__main__': unittest.main(verbosity=2)

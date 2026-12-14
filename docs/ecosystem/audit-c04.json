@@ -1,0 +1,35 @@
+{
+  "checkpoint": "GAWE-C04",
+  "date": "2026-12-13",
+  "base": "df0149da1fd40994628b862140ccc8c4715664da",
+  "previous": "4acdc9abb9afa130e387338d23803784cfce8b4c",
+  "pr": 21,
+  "mainCI": {
+    "portfolio": 49094715502,
+    "security": 49094715710,
+    "sbom": 49094715496,
+    "all": "success"
+  },
+  "sourceChecks": {
+    "rows": true,
+    "forks": true,
+    "templates": true,
+    "slots": true,
+    "links": true,
+    "licenseLinks": true,
+    "legal": true,
+    "groups": true,
+    "noPrice": true,
+    "filter": true,
+    "previousAudit": true,
+    "sourcePins": true
+  },
+  "scope": "Reconcile against latest main; preserve website numbering/legal links, pin template source and license links, add real browser regression coverage to existing suite.",
+  "newBrowserCI": "pending",
+  "liveDeployment": "unverified",
+  "paperclipRuntime": "not executed",
+  "licenseClearance": "not granted",
+  "commercialPricing": "not published",
+  "approval": "independent review and CI before merge",
+  "next": "Fresh CI; resolve actual failures; review and merge only after gate; isolated Paperclip import under approved environment."
+}

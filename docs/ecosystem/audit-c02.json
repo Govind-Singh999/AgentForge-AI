@@ -1,0 +1,762 @@
+{
+  "checkpoint": "GAWE-C02",
+  "base": "79539241ef2f72913e85f9cce71e0b055d89f926",
+  "reviewDate": "2026-12-12",
+  "scope": "Root license triage from default-branch files or README/CONTRIBUTING; not pinned release clearance. Fork-only search candidates; parent lineage pending. Template evidence pinned.",
+  "companyPin": "514503bf4f0ca88ebf16d5dc648e085d587f268f",
+  "rows": [
+    {
+      "id": 1,
+      "priority": "P0",
+      "category": "Workforce",
+      "upstream": "paperclipai/paperclip",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "a63594a5150d0ae00c3ddc36b61fa8f708c3ca8c",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "paperclip",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 2,
+      "priority": "P0",
+      "category": "Workforce",
+      "upstream": "paperclipai/companies",
+      "licenseClass": "Template-specific licenses",
+      "evidenceBlob": "293c481dd3350eea3c0e7a9526c7a66a41dd542b",
+      "evidencePath": "CONTRIBUTING.md",
+      "forkCandidate": "Govind---Companies",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 3,
+      "priority": "P0",
+      "category": "Workforce",
+      "upstream": "msitarzewski/agency-agents",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "523078c01624b9b1b1c551e75054b9d3a9f953ab",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "agency-agent",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 4,
+      "priority": "P0",
+      "category": "Engineering",
+      "upstream": "obra/superpowers",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "Superpowers",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 5,
+      "priority": "P0",
+      "category": "Runtime",
+      "upstream": "openclaw/openclaw",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "ed064819ab537575d0cad902f7e5af4a3488b1d0",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "openclaw",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 6,
+      "priority": "P0",
+      "category": "Runtime",
+      "upstream": "NousResearch/hermes-agent",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "6dd14de3f2831fa3022aaa0ac8012d103cf18fd4",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "hermes-agent",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 7,
+      "priority": "P0",
+      "category": "Engineering",
+      "upstream": "garrytan/gstack",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "gstack",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 8,
+      "priority": "P0",
+      "category": "Research",
+      "upstream": "bytedance/deer-flow",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "9dc98a4a6b9b549447a4fc314e4cf50529c184c7",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 9,
+      "priority": "P0",
+      "category": "Runtime",
+      "upstream": "crewAIInc/crewAI",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "a6ee25527ec07201e4373fcbf89f128f304a6f2e",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 10,
+      "priority": "P0",
+      "category": "Runtime",
+      "upstream": "langchain-ai/langgraph",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "fc0602feecdd6748623c852ab534e1ca612673c7",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 11,
+      "priority": "P0",
+      "category": "Browser",
+      "upstream": "browser-use/browser-use",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "1ea3836ce58a4cd32c90c0b4f4e736d840d23780",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 12,
+      "priority": "P0",
+      "category": "Skills",
+      "upstream": "anthropics/skills",
+      "licenseClass": "Skill-specific review required",
+      "evidenceBlob": "4171c2c9eba15bf2bdefb496d941ba559368438b",
+      "evidencePath": "README.md",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 13,
+      "priority": "P0",
+      "category": "Skills",
+      "upstream": "wshobson/agents",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "326f0a55c96e672fedf9d807ca043c00df05ba0e",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 14,
+      "priority": "P0",
+      "category": "Engineering",
+      "upstream": "OpenHands/OpenHands",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "f6f60f52368bcc96f82fbe59ec65049c2c3af9db",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 15,
+      "priority": "P0",
+      "category": "Builder",
+      "upstream": "langflow-ai/langflow",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "ee3d6be71bdd1b5e4cc5b85da4a4aabc7bfe3347",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "langflow",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 16,
+      "priority": "P0",
+      "category": "Runtime",
+      "upstream": "ollama/ollama",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "8e3dc978a7ca8c53f56bbedc5b558116140fc02e",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 17,
+      "priority": "P0",
+      "category": "Memory",
+      "upstream": "mem0ai/mem0",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "d20d5102c3cf97ecbee54afd65893de4a11d26fe",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 18,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "deepseek-ai/deepseek-harness",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "c1f7a78e89e4e4dc7b86664c3b3c76eb5eee1785",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "deepseek-harness",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 19,
+      "priority": "P1",
+      "category": "Engineering",
+      "upstream": "anomalyco/opencode",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "6439474beed8e0271df9862eff97ffd70ec2464c",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "opencode",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 20,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "Significant-Gravitas/AutoGPT",
+      "licenseClass": "Mixed or restricted",
+      "evidenceBlob": "b75444a0b0ab429be2e070d104208b507c2294ac",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "AutoGPT",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 21,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "ruvnet/ruflo",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "5c4718198a4156beacc780980077043a98b0dd6a",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 22,
+      "priority": "P1",
+      "category": "Engineering",
+      "upstream": "FoundationAgents/MetaGPT",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "00d36a832e74e0a131ed5e698896206cb3724323",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 23,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "FoundationAgents/OpenManus",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "db2216e1a5bfd392213f57a257930e9b2dcca684",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 24,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "agent0ai/agent-zero",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "50b7754de5cde0fbb796ffae376fb03dc19236d1",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 25,
+      "priority": "P1",
+      "category": "Builder",
+      "upstream": "n8n-io/n8n",
+      "licenseClass": "Mixed or restricted",
+      "evidenceBlob": "f85f59baa906530c26cee26e0c9ddd6bd5f86dbd",
+      "evidencePath": "LICENSE.md",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 26,
+      "priority": "P1",
+      "category": "Builder",
+      "upstream": "langgenius/dify",
+      "licenseClass": "Mixed or restricted",
+      "evidenceBlob": "329ee302875f292fdd11e12e830562d0be9ade1c",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "dify",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 27,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "langchain-ai/langchain",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "3957738673765912ca83a0048f833e095d61e087",
+      "evidencePath": "LICENSE",
+      "forkCandidate": "langchain",
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 28,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "microsoft/autogen",
+      "licenseClass": "CC-BY-4.0 root; code review needed",
+      "evidenceBlob": "2f244ac814036ecd9ba9f69782e89ce6b1dca9eb",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 29,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "langchain-ai/deepagents",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "3957738673765912ca83a0048f833e095d61e087",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 30,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "openai/openai-agents-python",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "e5ad2c5aa30343f143a5c418004ca1a8d2cfaff4",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 31,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "huggingface/smolagents",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 32,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "google/adk-python",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 33,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "microsoft/agent-framework",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "9e841e7a26e4eb057b24511e7b92d42b257a80e5",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 34,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "pydantic/pydantic-ai",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "1bf1f55e6d1736b499ded961ec6b94bfebb17aec",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 35,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "mastra-ai/mastra",
+      "licenseClass": "Mixed or restricted",
+      "evidenceBlob": "e1b6e4b6455a882dbbf66ee0b13101ec584d5e63",
+      "evidencePath": "LICENSE.md",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 36,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "camel-ai/camel",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "c46213dce5875ed087fc9fe3ce329b69d98713ed",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 37,
+      "priority": "P1",
+      "category": "Runtime",
+      "upstream": "agno-agi/agno",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "51032f045aafc8732c072ed31aa96f2994f29081",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 38,
+      "priority": "P1",
+      "category": "Skills",
+      "upstream": "openai/skills",
+      "licenseClass": "Deprecated; individual skill licenses",
+      "evidenceBlob": "c205d307226b98189c28cbcce6ff792cbb7b2d05",
+      "evidencePath": "README.md",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 39,
+      "priority": "P1",
+      "category": "Skills",
+      "upstream": "github/awesome-copilot",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "89bc5e962c9944cdb050887062afdaaf89be504a",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 40,
+      "priority": "P1",
+      "category": "Workforce",
+      "upstream": "T-AI-Labs/awesome-paperclip-companies",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "49614d4d8c3f82f471ed044a779dec18ee6b329b",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 41,
+      "priority": "P1",
+      "category": "Security",
+      "upstream": "trailofbits/skills",
+      "licenseClass": "CC-BY-SA-4.0 root",
+      "evidenceBlob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 42,
+      "priority": "P1",
+      "category": "Skills",
+      "upstream": "Shubhamsaboo/awesome-llm-apps",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 43,
+      "priority": "P1",
+      "category": "Engineering",
+      "upstream": "cline/cline",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "05ae14a377caf4df24e26edde0c4f7b22ef3ef30",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 44,
+      "priority": "P1",
+      "category": "Engineering",
+      "upstream": "Aider-AI/aider",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "evidencePath": "LICENSE.txt",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 45,
+      "priority": "P1",
+      "category": "Browser",
+      "upstream": "unclecode/crawl4ai",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "ade44a7824869fe57a3dfa98ad4b7ffb764c3cb0",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 46,
+      "priority": "P1",
+      "category": "Browser",
+      "upstream": "firecrawl/firecrawl",
+      "licenseClass": "AGPL-3.0 root",
+      "evidenceBlob": "c3670aecd9a8bce47d9be8daa62811a99b809113",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 47,
+      "priority": "P1",
+      "category": "Research",
+      "upstream": "assafelovic/gpt-researcher",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 48,
+      "priority": "P1",
+      "category": "Memory",
+      "upstream": "letta-ai/letta",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "f75c3422907f55d71685ae59afdc28498cde5a40",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 49,
+      "priority": "P1",
+      "category": "Connectivity",
+      "upstream": "modelcontextprotocol/servers",
+      "licenseClass": "Mixed or restricted",
+      "evidenceBlob": "4a93985763241755401a10678395303de4e720ba",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 50,
+      "priority": "P1",
+      "category": "Connectivity",
+      "upstream": "ComposioHQ/composio",
+      "licenseClass": "MIT root",
+      "evidenceBlob": "61479ac154a8e5b534361973fdfa0cce3775de9d",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 51,
+      "priority": "P1",
+      "category": "Security",
+      "upstream": "langfuse/langfuse",
+      "licenseClass": "Mixed or restricted",
+      "evidenceBlob": "eaa2e5e444c8634f35b2a1137f7ea06e8353f475",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 52,
+      "priority": "P1",
+      "category": "Memory",
+      "upstream": "qdrant/qdrant",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "456fb05e0e936f439cf42c517b19797dafd53ff9",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 53,
+      "priority": "P2",
+      "category": "Voice",
+      "upstream": "livekit/agents",
+      "licenseClass": "Apache-2.0 root",
+      "evidenceBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    },
+    {
+      "id": 54,
+      "priority": "P2",
+      "category": "Voice",
+      "upstream": "pipecat-ai/pipecat",
+      "licenseClass": "BSD-2-Clause root",
+      "evidenceBlob": "88cf66570d9c1e77bcb44f9eeacfa051d840267c",
+      "evidencePath": "LICENSE",
+      "forkCandidate": null,
+      "releaseGate": "blocked-pending-pinned-dependency-security-and-commercial-review"
+    }
+  ],
+  "templates": [
+    {
+      "slug": "agency-agents",
+      "roleSlots": 167,
+      "license": "MIT",
+      "manifestBlob": "b9d6d40e1c4842895ee84544d9c9ef587ad8efd4",
+      "licenseBlob": "34595f25256423ce24d16616b04e408391e36816",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "product-compass-consulting",
+      "roleSlots": 48,
+      "license": "MIT",
+      "manifestBlob": "a98b507e34073090077331e3b4482d39dacc074d",
+      "licenseBlob": "f6eca502b7f3fd6a3f0b024e4c98a3dcf5611cee",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "fullstack-forge",
+      "roleSlots": 49,
+      "license": "MIT",
+      "manifestBlob": "e4b6586b7c7e36480b58620497ef460648166214",
+      "licenseBlob": "a33e5c69d74c558cd735b2452ceaef95b9c8e5a2",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "trail-of-bits-security",
+      "roleSlots": 28,
+      "license": "CC-BY-SA-4.0",
+      "manifestBlob": "868125d02203e5f58cf16afd89a794b96b75f32f",
+      "licenseBlob": "2101a6103f2104e233ce153702bc130b797911a9",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "gstack",
+      "roleSlots": 5,
+      "license": "MIT",
+      "manifestBlob": "31ddd5dd123d44188d1229ac8dc1c84d979a774b",
+      "licenseBlob": "f20b2b279ba1234d3cfbd1521fe1e5d1886386e2",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "superpowers",
+      "roleSlots": 4,
+      "license": "MIT",
+      "manifestBlob": "7fa2b542560ebdfa282d10560e3267f8203fb9b4",
+      "licenseBlob": "14fac913ccf80234b1848540089a3bbcb6e5283d",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "agentsys-engineering",
+      "roleSlots": 5,
+      "license": "MIT",
+      "manifestBlob": "0ea66aeb3edda0959cb98a36b100027d194706f4",
+      "licenseBlob": "f20b2b279ba1234d3cfbd1521fe1e5d1886386e2",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "clawteam-engineering",
+      "roleSlots": 5,
+      "license": "MIT",
+      "manifestBlob": "3f8b917343b7ea7e2bddf018f6c542aa361057eb",
+      "licenseBlob": "663ede9d250ee27822c65c8a6dab28cebb6e1681",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "aeon-intelligence",
+      "roleSlots": 4,
+      "license": "MIT",
+      "manifestBlob": "020449b0ee5aa0e1b876918e75ee45be3ea4ae3d",
+      "licenseBlob": "70047f63f8ee8732a882b81c68f949e2af0129fa",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "clawteam-research-lab",
+      "roleSlots": 4,
+      "license": "MIT",
+      "manifestBlob": "8cff9837a987bd177af921e8b37f6209c9c8427a",
+      "licenseBlob": "663ede9d250ee27822c65c8a6dab28cebb6e1681",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "kdense-science-lab",
+      "roleSlots": 54,
+      "license": "MIT",
+      "manifestBlob": "f2c340e17e7e110103fd89c09b7e0c5a7cee30c4",
+      "licenseBlob": "355e67ee669f3310d00cf401037ed355548dc49e",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "redoak-review",
+      "roleSlots": 5,
+      "license": "MIT",
+      "manifestBlob": "ae84f9e3a273e4d4a4ff1c7ea5022cf1b0a3ff31",
+      "licenseBlob": "6114802e44bf38ddba2aa23950cbee9df47c30e5",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "minimax-studio",
+      "roleSlots": 5,
+      "license": "MIT",
+      "manifestBlob": "506dfad3780761ea71321b3abe226b2c5d7632bf",
+      "licenseBlob": "a349b7976ccda67f1fc471d4a3892143c57e76ad",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "taches-creative",
+      "roleSlots": 6,
+      "license": "MIT",
+      "manifestBlob": "c20e707846fbc2ae064ff883912108a48fa183d0",
+      "licenseBlob": "97f6992a96d23bc36fc071dae18164121f6f8d4a",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "donchitos-game-studio",
+      "roleSlots": 48,
+      "license": "MIT",
+      "manifestBlob": "3dc81d6f4ee78a3b53e6c971cf1f31718634859e",
+      "licenseBlob": "416f2e526e4764be3ed582f391debc631f32ae72",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    },
+    {
+      "slug": "clawteam-capital",
+      "roleSlots": 7,
+      "license": "MIT",
+      "manifestBlob": "b4bd25e11ae89d8567a9c97fc05176c5a13cedc3",
+      "licenseBlob": "663ede9d250ee27822c65c8a6dab28cebb6e1681",
+      "schema": "agentcompanies/v1",
+      "releaseGate": "blocked-pending-source-skill-review"
+    }
+  ],
+  "ci": [
+    49032223500,
+    49032223504,
+    49032223564
+  ],
+  "livePages": "not independently reachable",
+  "next": [
+    "Verify source pins and transitive dependencies",
+    "Confirm fork parent lineage",
+    "Review individual skills and template imports",
+    "Evaluate security and isolated runtime",
+    "Obtain release approval"
+  ]
+}
