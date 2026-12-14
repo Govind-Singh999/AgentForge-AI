@@ -31,6 +31,19 @@ My focus is connecting real business needs with inspectable, reproducible AI-ass
 
 [Full project directory](PORTFOLIO.md) · [All repositories](https://github.com/Govind-Singh999?tab=repositories) · [Research website](https://govind-singh999.github.io/AgentForge-AI/)
 
+## Engineering evidence and limitations
+
+Evidence snapshot checked 13 December 2026. The links below distinguish documented historical tests from current capabilities; no new runtime or scientific validation is claimed by this profile update.
+
+| Project | Evidence to inspect | Remaining limitation |
+| --- | --- | --- |
+| AgentForge-AI | [Durable orchestration documentation](README.md) | Explicit task DAG and persisted approvals, not autonomous LLM planning or a tool sandbox |
+| Enterprise RAG Engine | [Hybrid retrieval evaluation](https://github.com/Govind-Singh999/Enterprise-RAG-Engine/blob/main/README.md) | Exact excerpt and digest checks, not semantic entailment or generative QA |
+| AI Governance Lab | [Synthetic evaluation and documented detector failures](https://github.com/Govind-Singh999/AI-Governance-Lab/blob/main/README.md) | Heuristic signals, not independent security certification |
+| Agent Evaluation Bench | [Paired-evaluation draft PR](https://github.com/Govind-Singh999/agent-eval-bench/pull/1) and [successful CI run](https://github.com/Govind-Singh999/agent-eval-bench/actions/runs/48895667452) | Draft remains unmerged; recorded synthetic evaluation, not a live model benchmark |
+| AI Recruitment Agent | [Synthetic skill-evidence evaluation](https://github.com/Govind-Singh999/Govind-AI-Recruitment-Agent/blob/main/README.md) | Human review required; no hiring decisions or live ATS integration |
+| [RFP Compliance Matrix](https://github.com/Govind-Singh999/rfp-compliance-matrix) | Offline numbered requirement extraction and reproducible test command | Line-level heuristic, not complete procurement or legal compliance determination |
+
 ## Professional learning and collaboration
 
 [OpenAI Academy credential wallet](https://oaiacademy.credential.net/profile/govindsingh816507/wallet)
