@@ -463,4 +463,27 @@ class WebsiteTests(unittest.TestCase):
         self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         self.assertFalse(self.errors)
 
+
+    def test_gawe_provenance_gate(self):
+        self.page.goto(self.url + 'ecosystem/')
+        self.assertEqual(self.page.locator('a[href="audit-c07.json"]').count(),1)
+        result = self.page.evaluate("""async () => {
+            const {validateProvenance} = await import('./provenance-check.mjs');
+            const data = await (await fetch('./audit-c07.json')).json();
+            const audit = await (await fetch('./audit-c02.json')).json();
+            const valid = validateProvenance(data,audit);
+            const clone = () => JSON.parse(JSON.stringify(data));
+            const a = clone(); a.rows[1].sourceEvidence.kind='generation-pin';
+            const b = clone(); b.rows[0].importClearance=true;
+            const c = clone(); c.rows.pop();
+            const d = clone(); d.rows[0].manifestBlob='0'.repeat(40);
+            return {valid, negative:[a,b,c,d].map(x=>validateProvenance(x,audit).length > 0),
+                counts:data.validation.counts, total:data.rows.length};
+        }""")
+        self.assertEqual(result['valid'],[])
+        self.assertEqual(result['negative'],[True]*4)
+        self.assertEqual(result['counts'],{'generation-pin':2,'observed-snapshot':12,'unresolved':2})
+        self.assertEqual(result['total'],16)
+        self.assertFalse(self.errors)
+
 if __name__ == '__main__': unittest.main(verbosity=2)

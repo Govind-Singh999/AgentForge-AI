@@ -1,3 +1,7 @@
 # Verified false positive: historical synthetic local workflow job identifier.
 # Exact commit, path, detection rule and line only; never a global rule exemption.
 fedfee0b44ad8e1c3b5b30c8a92cf8bc70178d10:Govind-AI-Workflow-Automation/examples/intake.json:generic-api-key:1
+
+# Verified public sessionStorage slot name (not an API key or secret).
+# Exact historical commit/path/rule/line only; current source remains scanned.
+10f0c4bbef9b697f6cd034c431775f10f17467a3:docs/network/personal/index.html:generic-api-key:6

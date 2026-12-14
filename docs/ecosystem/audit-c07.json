@@ -1,0 +1,233 @@
+{
+  "checkpoint": "GAWE-C07",
+  "companyPin": "514503bf4f0ca88ebf16d5dc648e085d587f268f",
+  "previous": "GAWE-C06 PR #21 comment 7677442200",
+  "base": "aa757cbaea450fa9e2e29192f5724b432175767f",
+  "rows": [
+    {
+      "slug": "agency-agents",
+      "manifestBlob": "b9d6d40e1c4842895ee84544d9c9ef587ad8efd4",
+      "sourceRepo": "msitarzewski/agency-agents",
+      "sourceEvidence": {
+        "commit": "6254154899f510eb4a4de10561fecfc1f32ff17f",
+        "licenseBlob": "523078c01624b9b1b1c551e75054b9d3a9f953ab",
+        "license": "MIT",
+        "kind": "generation-pin",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "product-compass-consulting",
+      "manifestBlob": "a98b507e34073090077331e3b4482d39dacc074d",
+      "sourceRepo": "phuryn/pm-skills",
+      "sourceEvidence": {
+        "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+        "licenseBlob": "f6eca502b7f3fd6a3f0b024e4c98a3dcf5611cee",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "fullstack-forge",
+      "manifestBlob": "e4b6586b7c7e36480b58620497ef460648166214",
+      "sourceRepo": "jeffallan/claude-skills",
+      "sourceEvidence": {
+        "commit": "06f89ecb6b66044e720cc2d8c082546ee1c1e038",
+        "licenseBlob": "b77bf2ab726c6e7cb5a81a9d3b7dc38266ebfd3d",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "trail-of-bits-security",
+      "manifestBlob": "868125d02203e5f58cf16afd89a794b96b75f32f",
+      "sourceRepo": "trailofbits/skills",
+      "sourceEvidence": {
+        "commit": "5c15f4f5644b4bd3d48882a802a7232d501852b6",
+        "licenseBlob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+        "license": "CC-BY-SA-4.0",
+        "kind": "generation-pin",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "gstack",
+      "manifestBlob": "31ddd5dd123d44188d1229ac8dc1c84d979a774b",
+      "sourceRepo": "garrytan/gstack",
+      "sourceEvidence": {
+        "commit": "9ef65e34ab3a2c3b0ae38d73528e111b84f05f66",
+        "licenseBlob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "superpowers",
+      "manifestBlob": "7fa2b542560ebdfa282d10560e3267f8203fb9b4",
+      "sourceRepo": "obra/superpowers",
+      "sourceEvidence": {
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "licenseBlob": "abf0390320aa14406af7a520b9b0739fdda9bf08",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "agentsys-engineering",
+      "manifestBlob": "0ea66aeb3edda0959cb98a36b100027d194706f4",
+      "sourceRepo": "agent-sh/agentsys",
+      "sourceEvidence": {
+        "commit": "523854f14149d98245ec4f67f91824a19957c498",
+        "licenseBlob": "7d853f432c9ebc28e7de6e7fbdeaffb30986dd1a",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "clawteam-engineering",
+      "manifestBlob": "3f8b917343b7ea7e2bddf018f6c542aa361057eb",
+      "sourceRepo": "HKUDS/ClawTeam",
+      "sourceEvidence": {
+        "commit": "01198332ef9270c32c5460b8a178f964fc0df451",
+        "licenseBlob": "663ede9d250ee27822c65c8a6dab28cebb6e1681",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "aeon-intelligence",
+      "manifestBlob": "020449b0ee5aa0e1b876918e75ee45be3ea4ae3d",
+      "sourceRepo": "aaronjmars/aeon",
+      "sourceEvidence": {
+        "kind": "unresolved",
+        "reason": "GitHub commit lookup failed"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "clawteam-research-lab",
+      "manifestBlob": "8cff9837a987bd177af921e8b37f6209c9c8427a",
+      "sourceRepo": "HKUDS/ClawTeam",
+      "sourceEvidence": {
+        "commit": "01198332ef9270c32c5460b8a178f964fc0df451",
+        "licenseBlob": "663ede9d250ee27822c65c8a6dab28cebb6e1681",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "kdense-science-lab",
+      "manifestBlob": "f2c340e17e7e110103fd89c09b7e0c5a7cee30c4",
+      "sourceRepo": "K-Dense-AI/claude-scientific-skills",
+      "sourceEvidence": {
+        "kind": "unresolved",
+        "reason": "GitHub commit lookup failed"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "redoak-review",
+      "manifestBlob": "ae84f9e3a273e4d4a4ff1c7ea5022cf1b0a3ff31",
+      "sourceRepo": "OneRedOak/claude-code-workflows",
+      "sourceEvidence": {
+        "commit": "29a34c725313c7621f426f838ed31cf482473fb4",
+        "licenseBlob": "e654154eef4c50f8bb6dc67880d2a3f048d56a3a",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "minimax-studio",
+      "manifestBlob": "506dfad3780761ea71321b3abe226b2c5d7632bf",
+      "sourceRepo": "MiniMax-AI/skills",
+      "sourceEvidence": {
+        "commit": "02853d885acb1abc157477ce00c4d98a8ed14a71",
+        "licenseBlob": "132dd20ee3294d09a1c613a6bd4c8094c496fbf9",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "taches-creative",
+      "manifestBlob": "c20e707846fbc2ae064ff883912108a48fa183d0",
+      "sourceRepo": "glittercowboy/taches-cc-resources",
+      "sourceEvidence": {
+        "commit": "1757615b99ab789a72ff2d02e9f6112af2a15c04",
+        "licenseBlob": "33268753639eeabc2f1b25aff79a50359152968c",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "donchitos-game-studio",
+      "manifestBlob": "3dc81d6f4ee78a3b53e6c971cf1f31718634859e",
+      "sourceRepo": "Donchitos/Claude-Code-Game-Studios",
+      "sourceEvidence": {
+        "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+        "licenseBlob": "416f2e526e4764be3ed582f391debc631f32ae72",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    },
+    {
+      "slug": "clawteam-capital",
+      "manifestBlob": "b4bd25e11ae89d8567a9c97fc05176c5a13cedc3",
+      "sourceRepo": "HKUDS/ClawTeam",
+      "sourceEvidence": {
+        "commit": "01198332ef9270c32c5460b8a178f964fc0df451",
+        "licenseBlob": "663ede9d250ee27822c65c8a6dab28cebb6e1681",
+        "license": "MIT",
+        "kind": "observed-snapshot",
+        "licensePath": "LICENSE"
+      },
+      "importClearance": false
+    }
+  ],
+  "scope": "Attribution links in pinned COMPANY.md; observed snapshots are not original generation pins; root licenses are not full release clearance. No runtime import performed.",
+  "validation": {
+    "executedCases": [
+      "valid",
+      "company pin",
+      "duplicate",
+      "missing",
+      "manifest",
+      "repo",
+      "clearance",
+      "unknown kind",
+      "fake pin",
+      "wrong generation commit",
+      "missing license",
+      "unresolved claim"
+    ],
+    "counts": {
+      "generation-pin": 2,
+      "observed-snapshot": 12,
+      "unresolved": 2
+    },
+    "method": "Pure validator executed with valid and adversarial synthetic inputs; fresh browser CI pending."
+  }
+}
